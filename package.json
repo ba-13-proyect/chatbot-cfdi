@@ -1,0 +1,33 @@
+{
+  "name": "plataforma-cfdi",
+  "version": "0.1.0",
+  "description": "Plataforma de facturación CFDI — M1: núcleo transaccional (máquina de estados, idempotencia, cola durable, scheduler con cuotas y portal mock)",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "scripts": {
+    "demo": "tsx src/cli/demo.ts",
+    "enviar": "tsx src/cli/enviar.ts",
+    "worker": "tsx src/cli/worker.ts",
+    "estado": "tsx src/cli/estado.ts",
+    "mock": "tsx test/portal-mock/servidor.ts",
+    "test": "node --import tsx --test test/aceptacion/casos.spec.ts",
+    "test:soltec": "node --import tsx --test test/aceptacion/soltec-conector.spec.ts",
+    "test:office-depot": "tsx test/diagnostico/office-depot.ts",
+    "test:observador": "tsx test/diagnostico/portal-observador.ts",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.2.0",
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.15.0",
+    "playwright": "^1.51.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
