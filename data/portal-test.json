@@ -1,0 +1,6 @@
+{
+  "portalUrl": "https://facturasoltec.com/",
+  "ticket": "0704989000012",
+  "sucursal": "71126",
+  "nota": "Copia este archivo a data/portal-test.json y pega la URL real del QR del ticket. Ejemplo: Comex, ticket del 14-nov-2026."
+}

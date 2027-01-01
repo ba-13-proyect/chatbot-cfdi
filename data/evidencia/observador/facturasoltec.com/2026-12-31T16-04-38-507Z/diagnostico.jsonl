@@ -1,0 +1,79 @@
+{"ts":"2026-12-31T16:04:39.338Z","etapa":"INICIO","mensaje":"portal=facturasoltec.com; navegador=visible; evidencia=data/evidencia/observador/facturasoltec.com/2026-12-31T16-04-38-507Z"}
+{"ts":"2026-12-31T16:04:39.339Z","etapa":"INICIO","mensaje":"nota=Copia este archivo a data/portal-test.json y pega la URL real del QR del ticket. Ejemplo: Comex, ticket del 14-nov-2026."}
+{"ts":"2026-12-31T16:04:39.340Z","etapa":"ETAPA_1","mensaje":"abriendo la URL del QR"}
+{"ts":"2026-12-31T16:04:39.370Z","etapa":"NAVEGACION","mensaje":"→ GET https://facturasoltec.com/"}
+{"ts":"2026-12-31T16:04:39.777Z","etapa":"NAVEGACION","mensaje":"respondió GET https://facturasoltec.com/ → HTTP 200"}
+{"ts":"2026-12-31T16:04:41.066Z","etapa":"ETAPA_1_OK","mensaje":"página cargada; título=\"Facturación Soltec\"; URL final=https://facturasoltec.com/"}
+{"ts":"2026-12-31T16:04:41.800Z","etapa":"CAPTURA_OK","mensaje":"01-inicio"}
+{"ts":"2026-12-31T16:05:01.906Z","etapa":"CAPTURA_OK","mensaje":"auto-20s"}
+{"ts":"2026-12-31T16:05:21.899Z","etapa":"CAPTURA_OK","mensaje":"auto-40s"}
+{"ts":"2026-12-31T16:05:41.902Z","etapa":"CAPTURA_OK","mensaje":"auto-60s"}
+{"ts":"2026-12-31T16:05:46.923Z","etapa":"FACTURACION","mensaje":"→ POST https://facturasoltec.com/inicio/validaFacturaEnLinea cuerpo=ClaveSimi=71126&codigoBarras="}
+{"ts":"2026-12-31T16:05:47.409Z","etapa":"FACTURACION","mensaje":"respondió POST https://facturasoltec.com/inicio/validaFacturaEnLinea → HTTP 200"}
+{"ts":"2026-12-31T16:06:01.913Z","etapa":"CAPTURA_OK","mensaje":"auto-80s"}
+{"ts":"2026-12-31T16:06:11.441Z","etapa":"VALIDACION_TICKET","mensaje":"→ POST https://facturasoltec.com/inicio/validaDatosTicketPruebas cuerpo=sucursal=71126&codigoBarras=[número oculto]&idEmpresa=25"}
+{"ts":"2026-12-31T16:06:12.352Z","etapa":"VALIDACION_TICKET","mensaje":"respondió POST https://facturasoltec.com/inicio/validaDatosTicketPruebas → HTTP 200"}
+{"ts":"2026-12-31T16:06:21.901Z","etapa":"CAPTURA_OK","mensaje":"auto-100s"}
+{"ts":"2026-12-31T16:06:40.347Z","etapa":"VALIDACION_RECEPTOR","mensaje":"→ POST https://facturasoltec.com/inicio/getRegimenFiscal cuerpo=longitudRfc=13&rfc=[RFC oculto]"}
+{"ts":"2026-12-31T16:06:40.761Z","etapa":"VALIDACION_RECEPTOR","mensaje":"respondió POST https://facturasoltec.com/inicio/getRegimenFiscal → HTTP 200"}
+{"ts":"2026-12-31T16:06:41.901Z","etapa":"CAPTURA_OK","mensaje":"auto-120s"}
+{"ts":"2026-12-31T16:06:57.007Z","etapa":"AVISO_CONSOLA","mensaje":"Blocked aria-hidden on an element because its descendant retained focus. The focus must not be hidden from assistive technology users. Avoid using aria-hidden on a focused element or its ancestor. Consider using the inert attribute instead, which will also prevent focus. For more details, see the aria-hidden section of the WAI-ARIA specification at https://w3c.github.io/aria/ Element with focus: <div.modal fade#modalRazonSoci> Ancestor with aria-hidden: <div.modal fade#modalRazonSoci>"}
+{"ts":"2026-12-31T16:07:01.921Z","etapa":"CAPTURA_OK","mensaje":"auto-140s"}
+{"ts":"2026-12-31T16:07:21.929Z","etapa":"CAPTURA_OK","mensaje":"auto-160s"}
+{"ts":"2026-12-31T16:07:40.781Z","etapa":"AVISO_CONSOLA","mensaje":"Blocked aria-hidden on an element because its descendant retained focus. The focus must not be hidden from assistive technology users. Avoid using aria-hidden on a focused element or its ancestor. Consider using the inert attribute instead, which will also prevent focus. For more details, see the aria-hidden section of the WAI-ARIA specification at https://w3c.github.io/aria/ Element with focus: <div.modal fade#constSituFiscFisca> Ancestor with aria-hidden: <div.modal fade#constSituFiscFisca>"}
+{"ts":"2026-12-31T16:07:41.919Z","etapa":"CAPTURA_OK","mensaje":"auto-180s"}
+{"ts":"2026-12-31T16:08:01.918Z","etapa":"CAPTURA_OK","mensaje":"auto-200s"}
+{"ts":"2026-12-31T16:08:19.334Z","etapa":"FACTURACION","mensaje":"→ POST https://facturasoltec.com/inicio/getUsosCfdi cuerpo=claveRegimenFiscal=605&longitudRfc=13"}
+{"ts":"2026-12-31T16:08:19.936Z","etapa":"FACTURACION","mensaje":"respondió POST https://facturasoltec.com/inicio/getUsosCfdi → HTTP 200"}
+{"ts":"2026-12-31T16:08:21.931Z","etapa":"CAPTURA_OK","mensaje":"auto-220s"}
+{"ts":"2026-12-31T16:08:41.936Z","etapa":"CAPTURA_OK","mensaje":"auto-240s"}
+{"ts":"2026-12-31T16:09:01.940Z","etapa":"CAPTURA_OK","mensaje":"auto-260s"}
+{"ts":"2026-12-31T16:09:21.938Z","etapa":"CAPTURA_OK","mensaje":"auto-280s"}
+{"ts":"2026-12-31T16:09:41.958Z","etapa":"CAPTURA_OK","mensaje":"auto-300s"}
+{"ts":"2026-12-31T16:10:01.955Z","etapa":"CAPTURA_OK","mensaje":"auto-320s"}
+{"ts":"2026-12-31T16:10:15.063Z","etapa":"NAVEGACION","mensaje":"→ POST https://facturasoltec.com/inicio/guardaDatosTicket cuerpo=ticketEnCentral=2&sucursal=71126&codigoBarras=[número oculto]&total=78.75&rfc=[RFC oculto]&idEmpresa=25&razonSocial=benjamin+alberto+vargas+gonzalez&cp=50700&idRegimenFiscal=605&claveCfdi=S01&formaPago=01&correo=benjamin"}
+{"ts":"2026-12-31T16:10:15.780Z","etapa":"NAVEGACION","mensaje":"respondió POST https://facturasoltec.com/inicio/guardaDatosTicket → HTTP 303"}
+{"ts":"2026-12-31T16:10:15.780Z","etapa":"NAVEGACION","mensaje":"→ GET https://facturasoltec.com/inicio/[token oculto]/5155274"}
+{"ts":"2026-12-31T16:10:20.689Z","etapa":"NAVEGACION","mensaje":"respondió GET https://facturasoltec.com/inicio/[token oculto]/5155274 → HTTP 307"}
+{"ts":"2026-12-31T16:10:20.690Z","etapa":"NAVEGACION","mensaje":"→ GET https://facturasoltec.com/inicio/edita_factura/5155274/[número oculto]"}
+{"ts":"2026-12-31T16:10:21.286Z","etapa":"NAVEGACION","mensaje":"respondió GET https://facturasoltec.com/inicio/edita_factura/5155274/[número oculto] → HTTP 200"}
+{"ts":"2026-12-31T16:10:21.289Z","etapa":"ERROR_MONITOR_UI","mensaje":"locator.allTextContents: Execution context was destroyed, most likely because of a navigation"}
+{"ts":"2026-12-31T16:10:21.290Z","etapa":"ERROR_MONITOR_UI","mensaje":"locator.allTextContents: Execution context was destroyed, most likely because of a navigation"}
+{"ts":"2026-12-31T16:10:21.290Z","etapa":"ERROR_MONITOR_UI","mensaje":"locator.allTextContents: Execution context was destroyed, most likely because of a navigation"}
+{"ts":"2026-12-31T16:10:21.291Z","etapa":"ERROR_MONITOR_UI","mensaje":"locator.allTextContents: Execution context was destroyed, most likely because of a navigation"}
+{"ts":"2026-12-31T16:10:21.291Z","etapa":"ERROR_MONITOR_UI","mensaje":"locator.allTextContents: Execution context was destroyed, most likely because of a navigation"}
+{"ts":"2026-12-31T16:10:21.291Z","etapa":"ERROR_MONITOR_UI","mensaje":"locator.allTextContents: Execution context was destroyed, most likely because of a navigation"}
+{"ts":"2026-12-31T16:10:21.292Z","etapa":"ERROR_MONITOR_UI","mensaje":"locator.allTextContents: Execution context was destroyed, most likely because of a navigation"}
+{"ts":"2026-12-31T16:10:21.292Z","etapa":"ERROR_MONITOR_UI","mensaje":"locator.allTextContents: Execution context was destroyed, most likely because of a navigation"}
+{"ts":"2026-12-31T16:10:21.955Z","etapa":"CAPTURA_OK","mensaje":"auto-340s"}
+{"ts":"2026-12-31T16:10:41.959Z","etapa":"CAPTURA_OK","mensaje":"auto-360s"}
+{"ts":"2026-12-31T16:11:01.951Z","etapa":"CAPTURA_OK","mensaje":"auto-380s"}
+{"ts":"2026-12-31T16:11:21.982Z","etapa":"CAPTURA_OK","mensaje":"auto-400s"}
+{"ts":"2026-12-31T16:11:41.977Z","etapa":"CAPTURA_OK","mensaje":"auto-420s"}
+{"ts":"2026-12-31T16:11:50.551Z","etapa":"VALIDACION_TICKET","mensaje":"→ POST https://facturasoltec.com/inicio/getRegimenFiscalPorLongitud cuerpo=longitudRfc=13"}
+{"ts":"2026-12-31T16:11:51.115Z","etapa":"VALIDACION_TICKET","mensaje":"respondió POST https://facturasoltec.com/inicio/getRegimenFiscalPorLongitud → HTTP 200"}
+{"ts":"2026-12-31T16:12:01.985Z","etapa":"CAPTURA_OK","mensaje":"auto-440s"}
+{"ts":"2026-12-31T16:12:21.970Z","etapa":"CAPTURA_OK","mensaje":"auto-460s"}
+{"ts":"2026-12-31T16:12:26.913Z","etapa":"NAVEGACION","mensaje":"→ POST https://facturasoltec.com/inicio/actualizaDatosTicket cuerpo=idDatosTicket=5155274&ticketEnCentral=2&sucursal=71126&codigoBarras=[número oculto]&total=78.75&rfc=[RFC oculto]&idEmpresa=&razonSocial=BENJAMIN+ALBERTO+VARGAS+GONZALEZ&cp=50700&idRegimenFiscal=605&claveCfdi=S01&formaPag"}
+{"ts":"2026-12-31T16:12:27.472Z","etapa":"NAVEGACION","mensaje":"respondió POST https://facturasoltec.com/inicio/actualizaDatosTicket → HTTP 303"}
+{"ts":"2026-12-31T16:12:27.472Z","etapa":"NAVEGACION","mensaje":"→ GET https://facturasoltec.com/inicio/[token oculto]/5155274"}
+{"ts":"2026-12-31T16:12:31.918Z","etapa":"ERROR_RED","mensaje":"document GET https://facturasoltec.com/inicio/[token oculto]/5155274: net::ERR_ABORTED"}
+{"ts":"2026-12-31T16:12:31.939Z","etapa":"NAVEGACION","mensaje":"→ POST https://facturasoltec.com/inicio/actualizaDatosTicket cuerpo=idDatosTicket=5155274&ticketEnCentral=2&sucursal=71126&codigoBarras=[número oculto]&total=78.75&rfc=[RFC oculto]&idEmpresa=&razonSocial=BENJAMIN+ALBERTO+VARGAS+GONZALEZ&cp=50700&idRegimenFiscal=605&claveCfdi=S01&formaPag"}
+{"ts":"2026-12-31T16:12:32.829Z","etapa":"NAVEGACION","mensaje":"respondió POST https://facturasoltec.com/inicio/actualizaDatosTicket → HTTP 303"}
+{"ts":"2026-12-31T16:12:32.829Z","etapa":"NAVEGACION","mensaje":"→ GET https://facturasoltec.com/inicio/[token oculto]/5155274"}
+{"ts":"2026-12-31T16:12:33.674Z","etapa":"NAVEGACION","mensaje":"respondió GET https://facturasoltec.com/inicio/[token oculto]/5155274 → HTTP 307"}
+{"ts":"2026-12-31T16:12:33.675Z","etapa":"NAVEGACION","mensaje":"→ GET https://facturasoltec.com/inicio/ticket_en_datos_ticket/5155274/[número oculto]"}
+{"ts":"2026-12-31T16:12:34.807Z","etapa":"NAVEGACION","mensaje":"respondió GET https://facturasoltec.com/inicio/ticket_en_datos_ticket/5155274/[número oculto] → HTTP 200"}
+{"ts":"2026-12-31T16:12:34.815Z","etapa":"ERROR_MONITOR_UI","mensaje":"locator.allTextContents: Execution context was destroyed, most likely because of a navigation"}
+{"ts":"2026-12-31T16:12:34.816Z","etapa":"ERROR_MONITOR_UI","mensaje":"locator.allTextContents: Execution context was destroyed, most likely because of a navigation"}
+{"ts":"2026-12-31T16:12:34.819Z","etapa":"ERROR_MONITOR_UI","mensaje":"locator.allTextContents: Execution context was destroyed, most likely because of a navigation"}
+{"ts":"2026-12-31T16:12:34.820Z","etapa":"ERROR_MONITOR_UI","mensaje":"locator.allTextContents: Execution context was destroyed, most likely because of a navigation"}
+{"ts":"2026-12-31T16:12:34.820Z","etapa":"ERROR_MONITOR_UI","mensaje":"locator.allTextContents: Execution context was destroyed, most likely because of a navigation"}
+{"ts":"2026-12-31T16:12:34.821Z","etapa":"ERROR_MONITOR_UI","mensaje":"locator.allTextContents: Execution context was destroyed, most likely because of a navigation"}
+{"ts":"2026-12-31T16:12:34.821Z","etapa":"ERROR_MONITOR_UI","mensaje":"locator.allTextContents: Execution context was destroyed, most likely because of a navigation"}
+{"ts":"2026-12-31T16:12:34.821Z","etapa":"ERROR_MONITOR_UI","mensaje":"locator.allTextContents: Execution context was destroyed, most likely because of a navigation"}
+{"ts":"2026-12-31T16:12:34.822Z","etapa":"ERROR_MONITOR_UI","mensaje":"locator.allTextContents: Execution context was destroyed, most likely because of a navigation"}
+{"ts":"2026-12-31T16:12:34.822Z","etapa":"ERROR_MONITOR_UI","mensaje":"locator.allTextContents: Execution context was destroyed, most likely because of a navigation"}
+{"ts":"2026-12-31T16:12:41.984Z","etapa":"CAPTURA_OK","mensaje":"auto-480s"}
+{"ts":"2026-12-31T16:13:01.985Z","etapa":"CAPTURA_OK","mensaje":"auto-500s"}
+{"ts":"2026-12-31T16:13:16.319Z","etapa":"CAPTURA_OK","mensaje":"99-final"}

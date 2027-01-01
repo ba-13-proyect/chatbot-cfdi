@@ -1,0 +1,6 @@
+{"ts":"2026-12-31T03:01:14.317Z","etapa":"INICIO","mensaje":"portal=facturasoltec.com; navegador=visible; evidencia=data/evidencia/observador/facturasoltec.com/2026-12-31T03-01-13-562Z"}
+{"ts":"2026-12-31T03:01:14.319Z","etapa":"INICIO","mensaje":"nota=Copia este archivo a data/portal-test.json y pega la URL real del QR del ticket. Ejemplo: Comex, ticket del 14-nov-2026."}
+{"ts":"2026-12-31T03:01:14.322Z","etapa":"ETAPA_1","mensaje":"abriendo la URL del QR"}
+{"ts":"2026-12-31T03:01:16.424Z","etapa":"ETAPA_1_OK","mensaje":"página cargada; título=\"Facturación Soltec\"; URL final=https://facturasoltec.com/"}
+{"ts":"2026-12-31T03:01:16.526Z","etapa":"FACTURACION","mensaje":"→ POST https://facturasoltec.com/cdn-cgi/rum cuerpo={\"startTime\":[número oculto],\"pageloadId\":\"[token oculto]\",\"eventType\":1,\"nt\":\"navigate\",\"location\":\"https://facturasoltec.com/\",\"versions\":{\"fl\":\"2024.11.0\",\"js\":\"2026.10.1\",\"timings\":2},\"bi\":{\"be\":\"Blink\",\"bev\":\"159\",\""}
+{"ts":"2026-12-31T03:01:16.586Z","etapa":"FACTURACION","mensaje":"respondió POST https://facturasoltec.com/cdn-cgi/rum → HTTP 204"}

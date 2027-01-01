@@ -1,0 +1,87 @@
+{"ts":"2026-12-31T00:55:49.392Z","etapa":"ETAPA_1","mensaje":"JSON leído: C:\\AGENTES_IA\\workspace\\proyectos\\CFDI-BOT\\cfdi-chatbot\\data\\office-depot-test.json"}
+{"ts":"2026-12-31T00:55:49.394Z","etapa":"ETAPA_2","mensaje":"ticket cargado: folio oculto; fecha=2026-12-19 17:34; artículos=2; subtotal=80.17; IVA=12.83; total=93.00"}
+{"ts":"2026-12-31T00:55:49.395Z","etapa":"ETAPA_2","mensaje":"receptor cargado: RFC/régimen/CP/uso/correo (valores ocultos en logs)"}
+{"ts":"2026-12-31T00:55:49.400Z","etapa":"INICIO","mensaje":"portal=facturacion.officedepot.com.mx; navegador=visible"}
+{"ts":"2026-12-31T00:55:49.401Z","etapa":"ETAPA_3","mensaje":"abriendo la URL QR"}
+{"ts":"2026-12-31T00:55:50.424Z","etapa":"FACTURACION","mensaje":"→ GET https://pfsbwonp.usd.stape.io/g/collect"}
+{"ts":"2026-12-31T00:55:50.425Z","etapa":"FACTURACION","mensaje":"→ POST https://www.google.com/ccm/collect"}
+{"ts":"2026-12-31T00:55:50.426Z","etapa":"API","mensaje":"→ POST https://ad.doubleclick.net/ccm/s/collect"}
+{"ts":"2026-12-31T00:55:50.480Z","etapa":"FACTURACION","mensaje":"→ POST https://www.google-analytics.com/j/collect"}
+{"ts":"2026-12-31T00:55:50.482Z","etapa":"AVISO_CONSOLA","mensaje":"failed to load lytics due to suspended account"}
+{"ts":"2026-12-31T00:55:50.483Z","etapa":"ERROR_JS","mensaje":"Error: Load error! at HTMLScriptElement.<anonymous> (<anonymous>:2:171)"}
+{"ts":"2026-12-31T00:55:50.495Z","etapa":"ETAPA_3_OK","mensaje":"página cargada; título=\"Portal de Facturación\""}
+{"ts":"2026-12-31T00:55:50.718Z","etapa":"FACTURACION","mensaje":"respondió POST https://www.google-analytics.com/j/collect → HTTP 200"}
+{"ts":"2026-12-31T00:55:50.815Z","etapa":"FACTURACION","mensaje":"→ POST https://ad.doubleclick.net/activity;src=14136224;type=pages;cat=00-fl0;rcb=7;ord=[número oculto];npa=0;auiddc=1031552254.1798678550;u1=https%3A%2F%2Ffacturacion.officedepot.com.mx%2F;gdid=dYzg1YT.dNzQzZD;uaa=x86;uab=64;uafvl=Microsoft%2520Edge%3B159.0.4402.78%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113;uamb=0;uam=;uap=Windows;uapv=19.0.0;uaw=0;pscdl=noapi;frm=0;_tu=KFA;gtb=2;gtm=[token oculto];gcd=13l3l3l3l1l1;dma=0;dc_fmt=3;tag_exp=115938465~115938468~120213116~120385422~1233"}
+{"ts":"2026-12-31T00:55:50.823Z","etapa":"API","mensaje":"respondió POST https://ad.doubleclick.net/ccm/s/collect → HTTP 204"}
+{"ts":"2026-12-31T00:55:50.825Z","etapa":"FACTURACION","mensaje":"respondió POST https://www.google.com/ccm/collect → HTTP 200"}
+{"ts":"2026-12-31T00:55:50.827Z","etapa":"FACTURACION","mensaje":"respondió GET https://pfsbwonp.usd.stape.io/g/collect → HTTP 200"}
+{"ts":"2026-12-31T00:55:51.046Z","etapa":"FACTURACION","mensaje":"→ POST https://www.google-analytics.com/g/collect"}
+{"ts":"2026-12-31T00:55:51.049Z","etapa":"CAPTURA_OK","mensaje":"01-portal"}
+{"ts":"2026-12-31T00:55:51.050Z","etapa":"ETAPA_3","mensaje":"esperando el formulario fiscal después de cargar el ticket"}
+{"ts":"2026-12-31T00:55:51.060Z","etapa":"API","mensaje":"→ POST https://e.clarity.ms/collect"}
+{"ts":"2026-12-31T00:55:51.076Z","etapa":"FACTURACION","mensaje":"respondió POST https://ad.doubleclick.net/activity;src=14136224;type=pages;cat=00-fl0;rcb=7;ord=[número oculto];npa=0;auiddc=1031552254.1798678550;u1=https%3A%2F%2Ffacturacion.officedepot.com.mx%2F;gdid=dYzg1YT.dNzQzZD;uaa=x86;uab=64;uafvl=Microsoft%2520Edge%3B159.0.4402.78%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113;uamb=0;uam=;uap=Windows;uapv=19.0.0;uaw=0;pscdl=noapi;frm=0;_tu=KFA;gtb=2;gtm=[token oculto];gcd=13l3l3l3l1l1;dma=0;dc_fmt=3;tag_exp=115938465~115938468~120213116~120385"}
+{"ts":"2026-12-31T00:55:51.077Z","etapa":"FACTURACION","mensaje":"→ GET https://www.google.com/gmp/conversion/_dc_unique_id=[número oculto];_dc_ptd=[token oculto];_dc_time=1798678550;src=14136224;type=pages;cat=00-fl0;rcb=7;ord=[número oculto];npa=0;auiddc=1031552254.1798678550;u1=https%3A%2F%2Ffacturacion.officedepot.com.mx%2F;gdid=dYzg1YT.dNzQzZD;uaa=x86;uab=64;uafvl=Microsoft%2520Edge%3B159.0.4402.78%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113;uamb=0;uam=;uap=Windows;uapv=19.0.0;uaw=0;pscdl=noapi;frm=0;_tu=KFA;gtb=2;gtm=[token oculto];gcd=13l3l3"}
+{"ts":"2026-12-31T00:55:51.079Z","etapa":"FACTURACION","mensaje":"respondió GET https://www.google.com/gmp/conversion/_dc_unique_id=[número oculto];_dc_ptd=[token oculto];_dc_time=1798678550;src=14136224;type=pages;cat=00-fl0;rcb=7;ord=[número oculto];npa=0;auiddc=1031552254.1798678550;u1=https%3A%2F%2Ffacturacion.officedepot.com.mx%2F;gdid=dYzg1YT.dNzQzZD;uaa=x86;uab=64;uafvl=Microsoft%2520Edge%3B159.0.4402.78%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113;uamb=0;uam=;uap=Windows;uapv=19.0.0;uaw=0;pscdl=noapi;frm=0;_tu=KFA;gtb=2;gtm=[token oculto];gc"}
+{"ts":"2026-12-31T00:55:51.103Z","etapa":"FACTURACION","mensaje":"respondió POST https://www.google-analytics.com/g/collect → HTTP 204"}
+{"ts":"2026-12-31T00:55:51.258Z","etapa":"API","mensaje":"respondió POST https://e.clarity.ms/collect → HTTP 204"}
+{"ts":"2026-12-31T00:55:51.414Z","etapa":"AVISO_CONSOLA","mensaje":"A preload for 'https://facturacion.officedepot.com.mx/main-CEM6SIKL.js' is found, but is not used because the request credentials mode does not match. Consider taking a look at crossorigin attribute."}
+{"ts":"2026-12-31T00:55:51.893Z","etapa":"FACTURACION","mensaje":"→ GET https://facturacion.officedepot.com.mx/assets/config/officeProdActual.json"}
+{"ts":"2026-12-31T00:55:51.947Z","etapa":"FACTURACION","mensaje":"respondió GET https://facturacion.officedepot.com.mx/assets/config/officeProdActual.json → HTTP 200"}
+{"ts":"2026-12-31T00:55:51.955Z","etapa":"FACTURACION","mensaje":"→ POST https://facturacion.officedepot.com.mx/cdn-cgi/rum"}
+{"ts":"2026-12-31T00:55:52.154Z","etapa":"FACTURACION","mensaje":"respondió POST https://facturacion.officedepot.com.mx/cdn-cgi/rum → HTTP 204"}
+{"ts":"2026-12-31T00:55:52.302Z","etapa":"FACTURACION","mensaje":"→ POST https://facturacion.officedepot.com.mx/gmetrics/ag/g/c"}
+{"ts":"2026-12-31T00:55:52.395Z","etapa":"FACTURACION","mensaje":"respondió POST https://facturacion.officedepot.com.mx/gmetrics/ag/g/c → HTTP 204"}
+{"ts":"2026-12-31T00:55:52.430Z","etapa":"API","mensaje":"→ POST https://e.clarity.ms/collect"}
+{"ts":"2026-12-31T00:55:52.553Z","etapa":"API","mensaje":"respondió POST https://e.clarity.ms/collect → HTTP 204"}
+{"ts":"2026-12-31T00:55:55.557Z","etapa":"AVISO_CONSOLA","mensaje":"The resource https://facturacion.officedepot.com.mx/main-CEM6SIKL.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."}
+{"ts":"2026-12-31T00:55:55.735Z","etapa":"API","mensaje":"→ POST https://t.epyc.app/v1/e"}
+{"ts":"2026-12-31T00:55:55.810Z","etapa":"ERROR_CONSOLA","mensaje":"Access to fetch at 'https://t.epyc.app/v1/e' from origin 'https://facturacion.officedepot.com.mx/' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."}
+{"ts":"2026-12-31T00:55:55.812Z","etapa":"ERROR_RED","mensaje":"fetch POST https://t.epyc.app/v1/e: net::ERR_FAILED"}
+{"ts":"2026-12-31T00:55:55.812Z","etapa":"ERROR_CONSOLA","mensaje":"Failed to load resource: net::ERR_FAILED"}
+{"ts":"2026-12-31T00:55:58.821Z","etapa":"AVISO_CONSOLA","mensaje":"The resource https://facturacion.officedepot.com.mx/main-CEM6SIKL.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."}
+{"ts":"2026-12-31T00:56:01.111Z","etapa":"API","mensaje":"→ POST https://e.clarity.ms/collect"}
+{"ts":"2026-12-31T00:56:01.177Z","etapa":"API","mensaje":"respondió POST https://e.clarity.ms/collect → HTTP 204"}
+{"ts":"2026-12-31T00:56:04.184Z","etapa":"AVISO_CONSOLA","mensaje":"The resource https://facturacion.officedepot.com.mx/main-CEM6SIKL.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."}
+{"ts":"2026-12-31T00:56:04.471Z","etapa":"API","mensaje":"→ POST https://e.clarity.ms/collect"}
+{"ts":"2026-12-31T00:56:04.537Z","etapa":"API","mensaje":"respondió POST https://e.clarity.ms/collect → HTTP 204"}
+{"ts":"2026-12-31T00:56:07.540Z","etapa":"AVISO_CONSOLA","mensaje":"The resource https://facturacion.officedepot.com.mx/main-CEM6SIKL.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."}
+{"ts":"2026-12-31T00:56:10.441Z","etapa":"FACTURACION","mensaje":"→ POST https://ad.doubleclick.net/activity;src=14136224;type=pages;cat=01-fl0;rcb=7;ord=[número oculto];npa=0;auiddc=1031552254.1798678550;gdid=dYzg1YT.dNzQzZD;uaa=x86;uab=64;uafvl=Microsoft%2520Edge%3B159.0.4402.78%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113;uamb=0;uam=;uap=Windows;uapv=19.0.0;uaw=0;pscdl=noapi;frm=0;_tu=KFA;gtb=2;gtm=[token oculto];gcd=13l3l3l3l1l1;dma=0;dc_fmt=3;tag_exp=115938465~115938468~120213116~120385422~123322203~124896445~125040403~125040411;epver=2;gap.gtb"}
+{"ts":"2026-12-31T00:56:10.957Z","etapa":"FACTURACION","mensaje":"respondió POST https://ad.doubleclick.net/activity;src=14136224;type=pages;cat=01-fl0;rcb=7;ord=[número oculto];npa=0;auiddc=1031552254.1798678550;gdid=dYzg1YT.dNzQzZD;uaa=x86;uab=64;uafvl=Microsoft%2520Edge%3B159.0.4402.78%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113;uamb=0;uam=;uap=Windows;uapv=19.0.0;uaw=0;pscdl=noapi;frm=0;_tu=KFA;gtb=2;gtm=[token oculto];gcd=13l3l3l3l1l1;dma=0;dc_fmt=3;tag_exp=115938465~115938468~120213116~120385422~123322203~124896445~125040403~125040411;epver=2"}
+{"ts":"2026-12-31T00:56:10.958Z","etapa":"FACTURACION","mensaje":"→ GET https://www.google.com/gmp/conversion/_dc_unique_id=[número oculto];_dc_ptd=[token oculto];_dc_time=1798678570;src=14136224;type=pages;cat=01-fl0;rcb=7;ord=[número oculto];npa=0;auiddc=1031552254.1798678550;gdid=dYzg1YT.dNzQzZD;uaa=x86;uab=64;uafvl=Microsoft%2520Edge%3B159.0.4402.78%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113;uamb=0;uam=;uap=Windows;uapv=19.0.0;uaw=0;pscdl=noapi;frm=0;_tu=KFA;gtb=2;gtm=[token oculto];gcd=13l3l3l3l1l1;dma=0;dc_fmt=3;tag_exp=115938465~115938468~1"}
+{"ts":"2026-12-31T00:56:10.960Z","etapa":"FACTURACION","mensaje":"respondió GET https://www.google.com/gmp/conversion/_dc_unique_id=[número oculto];_dc_ptd=[token oculto];_dc_time=1798678570;src=14136224;type=pages;cat=01-fl0;rcb=7;ord=[número oculto];npa=0;auiddc=1031552254.1798678550;gdid=dYzg1YT.dNzQzZD;uaa=x86;uab=64;uafvl=Microsoft%2520Edge%3B159.0.4402.78%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.113;uamb=0;uam=;uap=Windows;uapv=19.0.0;uaw=0;pscdl=noapi;frm=0;_tu=KFA;gtb=2;gtm=[token oculto];gcd=13l3l3l3l1l1;dma=0;dc_fmt=3;tag_exp=115938465~115"}
+{"ts":"2026-12-31T00:56:14.456Z","etapa":"API","mensaje":"→ POST https://e.clarity.ms/collect"}
+{"ts":"2026-12-31T00:56:14.529Z","etapa":"API","mensaje":"respondió POST https://e.clarity.ms/collect → HTTP 204"}
+{"ts":"2026-12-31T00:56:17.539Z","etapa":"AVISO_CONSOLA","mensaje":"The resource https://facturacion.officedepot.com.mx/main-CEM6SIKL.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."}
+{"ts":"2026-12-31T00:56:19.674Z","etapa":"API","mensaje":"→ POST https://e.clarity.ms/collect"}
+{"ts":"2026-12-31T00:56:19.991Z","etapa":"API","mensaje":"respondió POST https://e.clarity.ms/collect → HTTP 204"}
+{"ts":"2026-12-31T00:56:21.055Z","etapa":"FORMULARIO_NO_LISTO","mensaje":"el campo RFC no apareció en 30 s; revisa el mensaje visible del portal y las respuestas HTTP"}
+{"ts":"2026-12-31T00:56:21.238Z","etapa":"CAPTURA_OK","mensaje":"03-datos-capturados"}
+{"ts":"2026-12-31T00:56:21.238Z","etapa":"ETAPA_5","mensaje":"formulario preparado hasta los campos localizados; revisa CAPTCHA, validaciones y datos en el navegador"}
+{"ts":"2026-12-31T00:56:23.005Z","etapa":"AVISO_CONSOLA","mensaje":"The resource https://facturacion.officedepot.com.mx/main-CEM6SIKL.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."}
+{"ts":"2026-12-31T00:56:27.076Z","etapa":"API","mensaje":"→ POST https://e.clarity.ms/collect"}
+{"ts":"2026-12-31T00:56:27.140Z","etapa":"API","mensaje":"respondió POST https://e.clarity.ms/collect → HTTP 204"}
+{"ts":"2026-12-31T00:56:30.151Z","etapa":"AVISO_CONSOLA","mensaje":"The resource https://facturacion.officedepot.com.mx/main-CEM6SIKL.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."}
+{"ts":"2026-12-31T00:56:34.445Z","etapa":"VALIDACION_TICKET","mensaje":"→ POST https://facturacion.officedepot.com.mx/facturacion-emision/invorch/invoicingOrch/validateItu"}
+{"ts":"2026-12-31T00:56:34.682Z","etapa":"VALIDACION_TICKET","mensaje":"respondió POST https://facturacion.officedepot.com.mx/facturacion-emision/invorch/invoicingOrch/validateItu → HTTP 200"}
+{"ts":"2026-12-31T00:56:34.834Z","etapa":"ERROR_UI","mensaje":"error_outline FES002-ITU NO DISPONIBLE, ESTE ITU ESTA SIENDO UTILIZADO, INTENTE EN MEDIA HORA POR FAVOR"}
+{"ts":"2026-12-31T00:56:38.124Z","etapa":"AVISO_CONSOLA","mensaje":"The resource https://facturacion.officedepot.com.mx/main-CEM6SIKL.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."}
+{"ts":"2026-12-31T00:56:41.076Z","etapa":"API","mensaje":"→ POST https://e.clarity.ms/collect"}
+{"ts":"2026-12-31T00:56:41.141Z","etapa":"API","mensaje":"respondió POST https://e.clarity.ms/collect → HTTP 204"}
+{"ts":"2026-12-31T00:56:44.155Z","etapa":"AVISO_CONSOLA","mensaje":"The resource https://facturacion.officedepot.com.mx/main-CEM6SIKL.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."}
+{"ts":"2026-12-31T00:57:03.658Z","etapa":"API","mensaje":"→ POST https://e.clarity.ms/collect"}
+{"ts":"2026-12-31T00:57:03.731Z","etapa":"API","mensaje":"respondió POST https://e.clarity.ms/collect → HTTP 204"}
+{"ts":"2026-12-31T00:57:06.736Z","etapa":"AVISO_CONSOLA","mensaje":"The resource https://facturacion.officedepot.com.mx/main-CEM6SIKL.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."}
+{"ts":"2026-12-31T00:58:04.670Z","etapa":"API","mensaje":"→ POST https://e.clarity.ms/collect"}
+{"ts":"2026-12-31T00:58:05.582Z","etapa":"API","mensaje":"respondió POST https://e.clarity.ms/collect → HTTP 204"}
+{"ts":"2026-12-31T00:58:08.582Z","etapa":"AVISO_CONSOLA","mensaje":"The resource https://facturacion.officedepot.com.mx/main-CEM6SIKL.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."}
+{"ts":"2026-12-31T00:59:05.671Z","etapa":"API","mensaje":"→ POST https://e.clarity.ms/collect"}
+{"ts":"2026-12-31T00:59:05.903Z","etapa":"API","mensaje":"respondió POST https://e.clarity.ms/collect → HTTP 204"}
+{"ts":"2026-12-31T00:59:08.906Z","etapa":"AVISO_CONSOLA","mensaje":"The resource https://facturacion.officedepot.com.mx/main-CEM6SIKL.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."}
+{"ts":"2026-12-31T01:00:06.678Z","etapa":"API","mensaje":"→ POST https://e.clarity.ms/collect"}
+{"ts":"2026-12-31T01:00:07.289Z","etapa":"API","mensaje":"respondió POST https://e.clarity.ms/collect → HTTP 204"}
+{"ts":"2026-12-31T01:00:10.294Z","etapa":"AVISO_CONSOLA","mensaje":"The resource https://facturacion.officedepot.com.mx/main-CEM6SIKL.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."}
+{"ts":"2026-12-31T01:01:07.669Z","etapa":"API","mensaje":"→ POST https://e.clarity.ms/collect"}
+{"ts":"2026-12-31T01:01:07.907Z","etapa":"API","mensaje":"respondió POST https://e.clarity.ms/collect → HTTP 204"}
+{"ts":"2026-12-31T01:01:10.908Z","etapa":"AVISO_CONSOLA","mensaje":"The resource https://facturacion.officedepot.com.mx/main-CEM6SIKL.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."}
+{"ts":"2026-12-31T01:01:58.873Z","etapa":"AVISO_CONSOLA","mensaje":"The resource https://facturacion.officedepot.com.mx/main-CEM6SIKL.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."}
+{"ts":"2026-12-31T02:08:31.243Z","etapa":"CAPTURA_OK","mensaje":"04-final"}

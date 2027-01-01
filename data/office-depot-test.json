@@ -1,0 +1,19 @@
+{
+  "portalUrl": "https://facturacion.officedepot.com.mx/#/generaF/MjAyNjEyMTkwMDQyMTA1MTAwMDM4ODM3NlBPU0E5/OTMuMDA=",
+  "ticket": {
+    "folio": "2026121900421051000388376POSA9",
+    "fecha": "2026-12-19 17:34",
+    "subtotal": 80.17,
+    "iva": 12.83,
+    "total": 93.00,
+    "articulos": 2
+  },
+  "receptor": {
+    "rfc": "VAGB770418921",
+    "razonSocial": "",
+    "cp": "50700",
+    "regimen": "605",
+    "usoCfdi": "G03",
+    "email": "benjamin.vargasg@gmail.com"
+  }
+}

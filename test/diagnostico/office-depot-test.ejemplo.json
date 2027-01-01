@@ -1,0 +1,19 @@
+{
+  "portalUrl": "https://facturacion.officedepot.com.mx/?itu=PEGA_AQUI_LA_URL_COMPLETA_DEL_QR",
+  "ticket": {
+    "folio": "CODIGO-ITU-DEL-TICKET",
+    "fecha": "2026-12-19 17:34",
+    "subtotal": 80.17,
+    "iva": 12.83,
+    "total": 93.0,
+    "articulos": 2
+  },
+  "receptor": {
+    "rfc": "XXXX010101XXX",
+    "razonSocial": "NOMBRE COMPLETO DE LA PERSONA FISICA (o razón social si es moral)",
+    "cp": "37000",
+    "regimen": "612",
+    "usoCfdi": "G03",
+    "email": "correo@ejemplo.mx"
+  }
+}

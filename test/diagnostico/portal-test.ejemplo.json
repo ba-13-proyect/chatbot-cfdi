@@ -1,0 +1,4 @@
+{
+  "portalUrl": "https://facturacion.ejemplo.com.mx/?itu=COPIA_AQUI_LA_URL_COMPLETA_DEL_QR",
+  "nota": "Copia este archivo a data/portal-test.json y pega la URL real del QR del ticket. Identifica SIEMPRE el comercio real del ticket (p. ej. 'Farmacias Similares, ticket del 14-nov-2026')."
+}
