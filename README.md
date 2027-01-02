@@ -277,7 +277,26 @@ El backend que consume el frontend/Twilio (semana 1). Autenticación por
 | `GET /api/metricas` | cobertura real del producto |
 | `GET /api/catalogo?texto=` | búsqueda de comercio por texto (enlaza con el OCR) |
 
+### Conectores por demanda real (respuesta del operador)
+- **Gasolineras — oxxoGas** (`src/conectores/adaptadores/oxxogas.ts`):
+  página pública `/imprimir` (RFC+folio+total, sin credenciales), emisor
+  esperado SGM950714DC2 del catálogo. Suite mock contra el simulado
+  (`test:oxxogas-mock`); corrida real = captura con ticket de gasolina.
+  Opt-in: `OXXOGAS_HABILITADO=1`. Petro 7 ya está adaptado (pende de
+  credencial autorizada); G500/Mobil/Valero/BP/TotalEnergies/Repsol son
+  candidatos del catálogo (9 gasolineras listadas).
+- **Gobierno — SAT Quintana Roo** (`docs/hallazgos/satq-qroo.md`): su WAF
+  bloquea IPs de datacenter; se mapea desde la red local del operador con
+  el observador (`data/portal-test.json`). Misma receta para otros
+  portales estatales que pidan los usuarios.
+- **Desglose por línea del ticket** (`conceptos` en `TicketRef` y en
+  `POST /api/tickets`): la emisión propia timbra el desglose real del OCR;
+  si no cuadra con el total → intervención humana, nunca timbrar dudoso.
+
 ### Emisión propia vía PAC (`src/pac/`)
+**PAC reconfigurable por entorno** (decisión comercial diferible):
+`PAC_PROVEEDOR=FINKOK` (SOAP + sellado CSD local, verificado) o
+`KONTAIA` (REST, `KONTAIA_API_URL`).
 Modalidad API del documento de arquitectura, probada por el donante con
 Finkok/Kontaia. **Sellado CSD verificado en local** (certificado demo SAT
 `EKU9003173C9` en `certs-demo/`, distribución pública): cadena original

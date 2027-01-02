@@ -13,7 +13,7 @@
  * semana 1); consultarEmision es conservador (el PAC de pruebas no expone
  * consulta por folio → resultado incierto deriva a humano, nunca re-emite).
  */
-import { ErrorTransitorio } from '../../nucleo/errores';
+import { ErrorIntervencionHumana, ErrorTransitorio } from '../../nucleo/errores';
 import type { ConectorDescriptor } from '../../nucleo/modelo';
 import type {
   Conector, ContextoEjecucion, ResultadoConsulta, ResultadoEmision, ResultadoVerificacion,
@@ -31,8 +31,9 @@ export const DESCRIPTOR_PAC_PROPIO: ConectorDescriptor = {
   limiteConcurrencia: 2,
   habilitado: false,
   notas:
-    'Emisión propia con PAC (Finkok DEMO/PROD por entorno). El ticket total se timbra como concepto único; ' +
-    'el desglose real por línea requiere la ingesta de captura. Se activa con PAC_HABILITADO=1 + config FINKOK_*/EMISOR_*.',
+    'Emisión propia con PAC seleccionable (PAC_PROVEEDOR=FINKOK|KONTAIA). Usa el desglose por línea del ticket ' +
+    '(conceptos del OCR) si viene; si no, un concepto único por el total. La suma del desglose debe cuadrar con ' +
+    'el total o la emisión se rechaza ANTES de timbrar. Se activa con PAC_HABILITADO=1.',
 };
 
 const CONCEPTO_DEFECTO = {
@@ -55,7 +56,27 @@ export function crearConectorPacPropio(pac: PacClient, emisor: {
     },
 
     async emitir(ctx: ContextoEjecucion): Promise<ResultadoEmision> {
-      const neto = ctx.ticket.total / (1 + TASA_IVA);
+      const conceptos = ctx.ticket.conceptos?.length
+        ? ctx.ticket.conceptos.map((c) => ({
+            claveProdServ: c.claveProdServ,
+            cantidad: c.cantidad,
+            claveUnidad: c.claveUnidad,
+            descripcion: c.descripcion,
+            valorUnitario: c.valorUnitario,
+            objetoImp: c.objetoImp ?? '02',
+          }))
+        : [{ ...CONCEPTO_DEFECTO, cantidad: 1, valorUnitario: Math.round((ctx.ticket.total / (1 + TASA_IVA)) * 1e6) / 1e6 }];
+      // Guarda de consistencia: el desglose del OCR debe cuadrar con el
+      // total del ticket ANTES de timbrar (un centavo de diferencia rechaza).
+      const netoDesglose = conceptos.reduce((a, c) => a + c.valorUnitario * c.cantidad, 0);
+      const ivaDesglose = conceptos.reduce((a, c) => (c.objetoImp === '02' ? a + c.valorUnitario * c.cantidad * TASA_IVA : a), 0);
+      if (Math.abs(netoDesglose + ivaDesglose - ctx.ticket.total) > 0.011) {
+        // El desglose del OCR no cuadra con el total: revisión humana,
+        // nunca timbrar "por si acaso" ni fallar en terminal.
+        throw new ErrorIntervencionHumana(
+          `CONCEPTOS_NO_CUADRAN:desglose=${(netoDesglose + ivaDesglose).toFixed(2)} total=${ctx.ticket.total}`
+        );
+      }
       const r = await pac.timbrar({
         emisor: {
           rfc: emisor.rfc,
@@ -70,7 +91,7 @@ export function crearConectorPacPropio(pac: PacClient, emisor: {
           regimen: ctx.receptor.regimen,
           usoCfdi: ctx.receptor.usoCfdi,
         },
-        concepto: { ...CONCEPTO_DEFECTO, cantidad: 1, valorUnitario: Math.round(neto * 1e6) / 1e6 },
+        conceptos,
         folio: ctx.ticket.folio,
         formaPago: '01',
         metodoPago: 'PUE',
@@ -87,20 +108,15 @@ export function crearConectorPacPropio(pac: PacClient, emisor: {
     },
 
     async recuperarXml(_ctx: ContextoEjecucion, uuid: string): Promise<Buffer> {
-      const doc = documento(pac, uuid);
+      const doc = await pac.documento?.(uuid);
       if (!doc) throw new ErrorTransitorio(`XML_NO_DISPONIBLE_PAC:${uuid}`);
       return Buffer.from(doc.xml, 'utf8');
     },
 
     async recuperarPdf(_ctx: ContextoEjecucion, uuid: string): Promise<Buffer> {
-      const doc = documento(pac, uuid);
+      const doc = await pac.documento?.(uuid);
       if (!doc) throw new ErrorTransitorio(`PDF_NO_DISPONIBLE_PAC:${uuid}`);
       return doc.pdf;
     },
   };
-}
-
-function documento(pac: PacClient, uuid: string): { xml: string; pdf: Buffer } | null {
-  const conDocs = pac as PacClient & { documento?: (u: string) => { xml: string; pdf: Buffer } | null };
-  return conDocs.documento ? conDocs.documento(uuid) : null;
 }

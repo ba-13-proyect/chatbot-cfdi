@@ -6,46 +6,37 @@
  * (npm run real:soltec, opt-in, ticket controlado).
  *
  * Proveedor de facturación de Farmacias Similares (facturasoltec.com). El
- * flujo se reconstruyó con el observador el 31-dic-2026 y está mapeado en
- * docs/hallazgos/soltec-similares.md: formularios de página completa
- * POST→303 (validaFacturaEnLinea → validaDatosTicketPruebas → formulario
- * fiscal → guardaDatosTicket → edición → actualizaDatosTicket → pantalla
- * final con UUID). Modalidad navegador porque las respuestas son HTML y la
- * sesión vive en cookies: el navegador las maneja sin reimplementarlas.
+ * flujo se reconstruyó con el observador el 31-dic-2026 (docs/hallazgos/
+ * soltec-similares.md): formularios de página completa POST→303
+ * (validaFacturaEnLinea → validaDatosTicketPruebas → formulario fiscal →
+ * guardaDatosTicket → edición → actualizaDatosTicket → pantalla final con
+ * UUID). Modalidad navegador porque las respuestas son HTML y la sesión
+ * vive en cookies: el navegador las maneja sin reimplementarlas.
  *
- * Reglas de seguridad heredadas del diseño (§5.3, §9.4):
- *  - SIN resolución de CAPTCHA: un desafío detectado deriva a
- *    ErrorIntervencionHumana (AWAITING_HUMAN). Nunca se evita.
- *  - Cada corrida deja evidencia (bitácora JSONL + capturas) en
- *    data/evidencia/soltec-conector/ — data/ está fuera de Git (PII).
- *  - Los valores sensibles no se registran: la bitácora nombra pasos y
- *    campos, no datos del receptor.
+ * Seguridad (§5.3, §9.4): sin resolución de CAPTCHA (un desafío deriva a
+ * AWAITING_HUMAN); evidencia por corrida y por paso en data/evidencia/
+ * soltec/ (fuera de Git: PII); valores sensibles fuera de la bitácora.
  *
  * Versión 0.9.0: los selectores provienen de los cuerpos POST observados
  * (los nombres de input de un formulario de página completa viajan 1:1 en
  * el POST). La PRIMERA corrida contra el portal real es de captura: si un
  * selector no coincide, la bitácora lo delimita y se ajusta sin adivinar.
  *
- * Registro (src/conectores/registro.ts): solo se activa con
- * SOLTEC_HABILITADO=1 (o soltecUrl explícita en pruebas) — nunca por
- * accidente contra el portal real. Navegador: canal msedge → chromium →
- * SOLTEC_BROWSER_PATH (mismo orden que el observador).
+ * Registro: solo se activa con SOLTEC_HABILITADO=1 (o soltecUrl explícita
+ * en pruebas) — nunca por accidente contra el portal real.
  */
-import { createWriteStream, mkdirSync, type WriteStream } from 'node:fs';
 import { readFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import { chromium, type Browser, type Page } from 'playwright';
-import { ErrorIntervencionHumana, ErrorTransitorio } from '../../nucleo/errores';
+import { type Browser, type Page } from 'playwright';
+import { ErrorTransitorio } from '../../nucleo/errores';
+import {
+  TIMEOUT_NAVEGACION_MS, TIMEOUT_PASO_MS, Bitacora, nuevaBitacora, lanzarNavegador,
+  asegurarSinCaptcha, extraerUuid,
+} from '../evidencia';
 import type { ConectorDescriptor } from '../../nucleo/modelo';
 import type {
   Conector, ContextoEjecucion, ResultadoConsulta, ResultadoEmision, ResultadoVerificacion,
 } from '../contrato';
 
-const TIMEOUT_NAVEGACION_MS = 45_000;
-const TIMEOUT_PASO_MS = 30_000;
-/** Selectores que delimitan un desafío humano. Nunca se resuelve: se reporta. */
-const SELECTOR_CAPTCHA = 'iframe[src*="recaptcha"], .g-recaptcha, [id*="captcha" i], canvas.captcha';
-const RE_UUID = /[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/;
 const FORMA_PAGO_DEFECTO = '01';
 
 export const DESCRIPTOR_SOLTEC: ConectorDescriptor = {
@@ -61,59 +52,11 @@ export const DESCRIPTOR_SOLTEC: ConectorDescriptor = {
   notas:
     'Candidato de M2, sin validar aún contra el portal real. folio=código de barras, ' +
     'estacion=ClaveSimi (tienda). Opt-in: SOLTEC_HABILITADO=1 (+ SOLTEC_PORTAL_URL, ' +
-    'SOLTEC_BROWSER_PATH). Primera corrida real = corrida de captura ' +
-    '(docs/hallazgos/soltec-similares.md).',
+    'BROWSER_PATH). Primera corrida real = corrida de captura (docs/hallazgos/soltec-similares.md).',
 };
 
-// ── Bitácora de evidencia (por corrida y por paso) ──────────────────────
-
-class Bitacora {
-  private readonly stream: WriteStream;
-  constructor(paso: string, readonly dir: string) {
-    mkdirSync(dir, { recursive: true });
-    this.stream = createWriteStream(join(dir, 'bitacora.jsonl'));
-    this.log('BITACORA', `paso=${paso}`);
-  }
-  log(etapa: string, mensaje: string): void {
-    const linea = JSON.stringify({ ts: new Date().toISOString(), etapa, mensaje });
-    this.stream.write(`${linea}\n`);
-  }
-  async captura(page: Page, nombre: string): Promise<void> {
-    try {
-      await page.screenshot({ path: join(this.dir, `${nombre}.png`) });
-      this.log('CAPTURA_OK', nombre);
-    } catch {
-      // la página puede estar navegando o cerrándose
-    }
-  }
-  cerrar(): void {
-    this.stream.end();
-  }
-}
-
-function nuevaBitacora(paso: string): Bitacora {
-  return new Bitacora(paso, `data/evidencia/soltec-conector/${new Date().toISOString().replace(/[:.]/g, '-')}-${paso}`);
-}
-
-// ── Utilidades de navegador ─────────────────────────────────────────────
-
-async function lanzarNavegador(): Promise<Browser> {
-  const ejecutable = process.env.SOLTEC_BROWSER_PATH?.trim();
-  if (ejecutable) return chromium.launch({ executablePath: ejecutable, headless: true });
-  try {
-    return await chromium.launch({ channel: 'msedge', headless: true });
-  } catch {
-    return chromium.launch({ headless: true });
-  }
-}
-
-async function asegurarSinCaptcha(page: Page, bit: Bitacora): Promise<void> {
-  const captcha = page.locator(SELECTOR_CAPTCHA).first();
-  if (await captcha.isVisible().catch(() => false)) {
-    await bit.captura(page, 'captcha-detectado');
-    bit.log('CAPTCHA', 'desafío humano detectado — se deriva a intervención, no se resuelve');
-    throw new ErrorIntervencionHumana('CAPTCHA_DETECTADO');
-  }
+export interface ConfigSoltec {
+  baseUrl?: string;
 }
 
 async function enviarFormulario(page: Page): Promise<void> {
@@ -129,28 +72,21 @@ async function enviarFormulario(page: Page): Promise<void> {
   }
 }
 
-function extraerUuid(contenido: string): string | undefined {
-  return contenido.match(RE_UUID)?.[0];
-}
-
 /**
  * Selecciona una opción de catálogo por valor (p. ej. 605, S01) con espera:
  * el portal carga régimen/usos por RFC (getRegimenFiscal/getUsosCfdi) y el
- * catálogo puede tardar en poblarse. Respaldo por etiqueta si el valor
- * interno no es el código.
+ * catálogo puede tardar en poblarse. Respaldo por texto de la opción si el
+ * valor interno no es el código.
  */
 async function seleccionarOpcion(page: Page, selector: string, valor: string): Promise<void> {
   await page.waitForSelector(selector, { state: 'visible', timeout: TIMEOUT_PASO_MS });
   for (let intento = 0; intento < 20; intento++) {
-    // 1) Por valor directo (p. ej. value="605", "S01", "01")
     try {
       await page.selectOption(selector, valor);
       return;
     } catch {
       /* el valor aún no está en el catálogo */
     }
-    // 2) Por texto de la opción que contiene el código (el value interno
-    //    puede ser un id): se selecciona el valor interno de esa opción.
     const opcion = page.locator(`${selector} option`, { hasText: new RegExp(`(^|\\b)${valor}\\b`) }).first();
     const valorInterno = await opcion.getAttribute('value').catch(() => null);
     if (valorInterno) {
@@ -161,8 +97,6 @@ async function seleccionarOpcion(page: Page, selector: string, valor: string): P
   }
   throw new ErrorTransitorio(`OPCION_NO_DISPONIBLE:${selector}=${valor}`);
 }
-
-// ── Flujo del portal (evidencia 31-dic-2026) ────────────────────────────
 
 type Pantalla = 'FORMULARIO' | 'YA_FACTURADO' | 'NO_ENCONTRADO';
 
@@ -229,7 +163,7 @@ async function abrirFlujo(base: string, ctx: ContextoEjecucion, bit: Bitacora): 
     return { browser, page, pantalla: 'NO_ENCONTRADO' };
   } catch (error) {
     await bit.captura(page, 'error-en-flujo');
-    if (error instanceof ErrorIntervencionHumana || error instanceof ErrorTransitorio) throw error;
+    if (error instanceof ErrorTransitorio) throw error;
     throw new ErrorTransitorio(`PASO_FALLIDO:${error instanceof Error ? error.message : String(error)}`);
   }
 }
@@ -261,7 +195,6 @@ async function confirmarEmision(page: Page, bit: Bitacora): Promise<string | und
     page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: TIMEOUT_PASO_MS }).catch(() => undefined),
     boton.click(),
   ]);
-  // El UUID aparece en el contenido de la pantalla final (no en un status)
   let uuid: string | undefined;
   for (let intento = 0; intento < 40; intento++) {
     uuid = extraerUuid(await page.content());
@@ -300,19 +233,13 @@ async function descargarDocumento(page: Page, uuid: string, tipo: 'xml' | 'pdf',
   return readFile(ruta);
 }
 
-// ── Conector (contrato §5.3) ────────────────────────────────────────────
-
-export interface ConfigSoltec {
-  baseUrl?: string;
-}
-
 export function crearConectorSoltec(cfg: ConfigSoltec = {}): Conector {
   const base = (cfg.baseUrl ?? process.env.SOLTEC_PORTAL_URL ?? 'https://facturasoltec.com').replace(/\/+$/, '');
   return {
     descriptor: { ...DESCRIPTOR_SOLTEC, habilitado: true },
 
     async verificarTicket(ctx: ContextoEjecucion): Promise<ResultadoVerificacion> {
-      const bit = nuevaBitacora('verificar');
+      const bit = nuevaBitacora('soltec', 'verificar');
       try {
         const { browser, page, pantalla, uuid } = await abrirFlujo(base, ctx, bit);
         try {
@@ -331,12 +258,11 @@ export function crearConectorSoltec(cfg: ConfigSoltec = {}): Conector {
     },
 
     async emitir(ctx: ContextoEjecucion): Promise<ResultadoEmision> {
-      const bit = nuevaBitacora('emitir');
+      const bit = nuevaBitacora('soltec', 'emitir');
       try {
         const { browser, page, pantalla, uuid } = await abrirFlujo(base, ctx, bit);
         try {
           if (pantalla === 'YA_FACTURADO') {
-            // Emisión previa (dentro o fuera de la plataforma): no duplicar.
             return uuid
               ? { resultado: 'YA_FACTURADO', uuid }
               : { resultado: 'INCIERTO', detalle: 'pantalla de ya-facturado sin UUID localizable' };
@@ -349,7 +275,6 @@ export function crearConectorSoltec(cfg: ConfigSoltec = {}): Conector {
           await enviarFormulario(page); // guardaDatosTicket → edición
           const uuidNuevo = await confirmarEmision(page, bit);
           if (!uuidNuevo) {
-            // La confirmación se envió: pudo emitirse sin confirmación en pantalla.
             return { resultado: 'INCIERTO', detalle: 'pantalla final sin UUID localizable — revisar evidencia' };
           }
           bit.log('EMITIDO', `uuid=${uuidNuevo}`);
@@ -363,13 +288,11 @@ export function crearConectorSoltec(cfg: ConfigSoltec = {}): Conector {
     },
 
     async consultarEmision(ctx: ContextoEjecucion): Promise<ResultadoConsulta> {
-      const bit = nuevaBitacora('consultar');
+      const bit = nuevaBitacora('soltec', 'consultar');
       try {
         const { browser, page, pantalla, uuid } = await abrirFlujo(base, ctx, bit);
         try {
           await bit.captura(page, 'consulta');
-          // Reanudación segura (ISSUE_UNKNOWN): la validación lleva a la
-          // pantalla final solo si la emisión ya se completó.
           if (pantalla === 'YA_FACTURADO') return { encontrado: true, uuid };
           return { encontrado: false };
         } finally {
@@ -381,7 +304,7 @@ export function crearConectorSoltec(cfg: ConfigSoltec = {}): Conector {
     },
 
     async recuperarXml(ctx: ContextoEjecucion, uuid: string): Promise<Buffer> {
-      const bit = nuevaBitacora('xml');
+      const bit = nuevaBitacora('soltec', 'xml');
       try {
         const { browser, page, pantalla } = await abrirFlujo(base, ctx, bit);
         try {
@@ -396,7 +319,7 @@ export function crearConectorSoltec(cfg: ConfigSoltec = {}): Conector {
     },
 
     async recuperarPdf(ctx: ContextoEjecucion, uuid: string): Promise<Buffer> {
-      const bit = nuevaBitacora('pdf');
+      const bit = nuevaBitacora('soltec', 'pdf');
       try {
         const { browser, page, pantalla } = await abrirFlujo(base, ctx, bit);
         try {

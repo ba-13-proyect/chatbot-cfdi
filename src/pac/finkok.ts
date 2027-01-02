@@ -50,13 +50,10 @@ export function crearPacFinkok(cfg: ConfigFinkok): PacClient {
   const timeout = cfg.timeoutMs ?? 30_000;
 
   async function timbrar(s: SolicitudTimbrado): Promise<ResultadoTimbrado> {
-    // En CFDI el ValorUnitario/Importe es NETO (antes de IVA):
-    const subtotal = s.concepto.valorUnitario * s.concepto.cantidad;
-    const iva = s.concepto.objetoImp === '02' ? subtotal * s.tasaIva : 0;
-    const total = subtotal + iva;
-    const cadena = cadenaOriginal(s, subtotal.toFixed(2), total.toFixed(2), cfg.csd.noCertificado);
+    // En CFDI el ValorUnitario/Importe de cada concepto es NETO (antes de IVA)
+    const cadena = cadenaOriginal(s, cfg.csd.noCertificado);
     const sello = sellar(cadena, cfg.csd.privateKey);
-    const xmlSinTimbrar = construirXmlSinTimbrar(s, cfg.csd, sello, subtotal, total);
+    const xmlSinTimbrar = construirXmlSinTimbrar(s, cfg.csd, sello);
 
     const xmlB64 = Buffer.from(xmlSinTimbrar, 'utf8').toString('base64');
     const envelope = `<?xml version="1.0" encoding="UTF-8"?>

@@ -5,6 +5,16 @@
  */
 import type { Estado } from './estados';
 
+export interface ConceptoTicket {
+  claveProdServ: string;
+  cantidad: number;
+  claveUnidad: string;
+  descripcion: string;
+  /** NETO (antes de IVA), conforme a CFDI. */
+  valorUnitario: number;
+  objetoImp?: '01' | '02' | '03';
+}
+
 export interface TicketRef {
   comercio: string;
   folio: string;
@@ -12,6 +22,9 @@ export interface TicketRef {
   /** YYYY-MM-DD */
   fecha: string;
   total: number;
+  /** Desglose por línea del ticket (del OCR de la semana 1). Opcional:
+   *  sin desglose, la emisión propia timbra un concepto único por el total. */
+  conceptos?: ConceptoTicket[];
 }
 
 export interface Receptor {

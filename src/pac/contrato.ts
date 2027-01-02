@@ -1,14 +1,16 @@
 /**
- * Contrato PAC — emisión propia de CFDI (modalidad que el donante KlientIA
- * probó con Finkok y Kontaia, y que la plataforma expone como un conector
- * más: API_OFICIAL). Un PAC timbra como emisor propio: NO pasa por portales
- * de comercios; el comercio es el propio emisor configurado.
+ * Contrato PAC — emisión propia de CFDI (modalidad API del documento de
+ * arquitectura, probada por el donante con Finkok SOAP y Kontaia REST).
+ * Un PAC timbra como emisor propio: NO pasa por portales de comercios.
  *
- * Configuración SOLO por entorno (lección de seguridad del donante: las
- * credenciales fallback embebidas están comprometidas y NO se copian):
- *   FINKOK_USUARIO, FINKOK_PASSWORD, FINKOK_AMBIENTE=DEMO|PROD
+ * Proveedores seleccionables por entorno (reconfigurables sin código):
+ *   PAC_PROVEEDOR=FINKOK  (SOAP, sellado CSD en local)
+ *   PAC_PROVEEDOR=KONTAIA (REST)
+ * Configuración SOLO por entorno (lección del donante: sus credenciales
+ * fallback embebidas están COMPROMETIDAS y no se copian):
+ *   FINKOK_USUARIO, FINKOK_PASSWORD, EMISOR_CER, EMISOR_KEY, EMISOR_CSD_PASSWORD
+ *   KONTAIA_API_URL, KONTAIA_TOKEN
  *   EMISOR_RFC, EMISOR_NOMBRE, EMISOR_REGIMEN, EMISOR_LUGAR_EXPEDICION
- *   EMISOR_CER (ruta .cer), EMISOR_KEY (ruta .key), EMISOR_CSD_PASSWORD
  */
 export interface Emisor {
   rfc: string;
@@ -22,8 +24,9 @@ export interface ConceptoCfdi {
   cantidad: number;
   claveUnidad: string;
   descripcion: string;
+  /** NETO (antes de IVA), conforme a CFDI. */
   valorUnitario: number;
-  objetoImp: '02' | '01' | '03';
+  objetoImp: '01' | '02' | '03';
 }
 
 export interface SolicitudTimbrado {
@@ -35,7 +38,8 @@ export interface SolicitudTimbrado {
     regimen: string;
     usoCfdi: string;
   };
-  concepto: ConceptoCfdi; // M2: concepto único del ticket; el catálogo completo llega con la ingesta de línea de captura
+  /** Desglose por línea (del OCR). La suma neto + IVA debe ser el total del ticket. */
+  conceptos: ConceptoCfdi[];
   serie?: string;
   folio: string;
   formaPago: string;
@@ -43,8 +47,14 @@ export interface SolicitudTimbrado {
   moneda: string;
   tipoCambio?: string;
   exportacion: string;
-  /** Tasa de IVA a aplicar sobre el valor del concepto (0.16 por defecto). */
+  /** Tasa de IVA a aplicar sobre cada concepto gravado (0.16 por defecto). */
   tasaIva: number;
+}
+
+export function importesDe(s: SolicitudTimbrado): { subtotal: number; iva: number; total: number } {
+  const subtotal = s.conceptos.reduce((acc, c) => acc + c.valorUnitario * c.cantidad, 0);
+  const iva = s.conceptos.reduce((acc, c) => (c.objetoImp === '02' ? acc + c.valorUnitario * c.cantidad * s.tasaIva : acc), 0);
+  return { subtotal, iva, total: subtotal + iva };
 }
 
 export interface ResultadoTimbrado {
@@ -59,6 +69,8 @@ export interface ResultadoTimbrado {
 export interface PacClient {
   readonly proveedor: string;
   timbrar(s: SolicitudTimbrado): Promise<ResultadoTimbrado>;
-  /** Cancelación de CFDI por UUID (requiere CSD del emisor). */
+  /** Cancelación de CFDI por UUID con motivo SAT (01 datos, 02 impago, 03 devolución, 04 otro). */
   cancelar(uuid: string, motivo: '01' | '02' | '03' | '04'): Promise<{ cancelado: boolean; detalle?: string }>;
+  /** Recuperación de XML/PDF por UUID si el PAC la expone (Kontaia sí; Finkok por SOAP get, pendiente). */
+  documento?(uuid: string): Promise<{ xml: string; pdf: Buffer } | null>;
 }

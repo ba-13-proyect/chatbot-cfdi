@@ -1,12 +1,12 @@
 /**
  * Construcción y sellado de CFDI 4.0 (Anexo 20) — adaptación del patrón de
- * finkokService.ts del donante KlientIA con dos correcciones:
- *  - sin credenciales ni certificados embebidos: CSD por entorno;
- *  - serie de la cadena original documentada campo por campo.
+ * finkokService.ts del donante KlientIA, con desglose MULTI-LÍNEA (los
+ * conceptos llegan del OCR de la semana 1) y sin credenciales embebidas:
+ * el CSD llega por entorno.
  */
 import { createPrivateKey, sign as firmar, X509Certificate } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import type { SolicitudTimbrado } from './contrato';
+import { importesDe, type ConceptoCfdi, type SolicitudTimbrado } from './contrato';
 
 function esc(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -14,6 +14,10 @@ function esc(s: string): string {
 
 function dinero(n: number): string {
   return n.toFixed(2);
+}
+
+function seis(n: number): string {
+  return n.toFixed(6);
 }
 
 export function limpiarRazonSocial(nombre: string): string {
@@ -39,7 +43,6 @@ export function cargarCsd(rutaCer: string, rutaKey: string, password: string): C
   const x509 = new X509Certificate(cerDer);
   let noCertificado = Buffer.from(x509.serialNumber, 'hex').toString('ascii');
   if (noCertificado.length !== 20) {
-    // número serie con ceros a la izquierda (formato SAT de 20 dígitos)
     noCertificado = x509.serialNumber.replace(/^0+/, '').padStart(20, '0');
   }
   return {
@@ -49,22 +52,23 @@ export function cargarCsd(rutaCer: string, rutaKey: string, password: string): C
   };
 }
 
-/** Cadena original 4.0 — secuencia del Anexo 20 (|| como delimitador). */
-export function cadenaOriginal(s: SolicitudTimbrado, subtotal: string, total: string, noCertificado: string): string {
-  const f = (n: number) => n.toFixed(6);
-  const base = s.concepto.valorUnitario * s.concepto.cantidad;
-  const iva = base * s.tasaIva;
-  const c = s.concepto;
-  const campos = [
+/**
+ * Cadena original 4.0 — secuencia del Anexo 20: datos del comprobante,
+ * emisor, receptor, POR CADA CONCEPTO sus campos e impuestos (si aplica),
+ * y totales de impuestos. Delimitadores ||.
+ */
+export function cadenaOriginal(s: SolicitudTimbrado, noCertificado: string): string {
+  const { subtotal, iva, total } = importesDe(s);
+  const campos: string[] = [
     '4.0',
     s.serie ?? '',
     s.folio,
     new Date().toISOString().replace(/\.\d{3}Z$/, ''),
     s.formaPago,
     noCertificado,
-    subtotal,
+    dinero(subtotal),
     s.moneda,
-    total,
+    dinero(total),
     'I', // tipoDeComprobante
     s.exportacion,
     s.metodoPago,
@@ -77,20 +81,25 @@ export function cadenaOriginal(s: SolicitudTimbrado, subtotal: string, total: st
     s.receptor.cp,
     s.receptor.regimen,
     s.receptor.usoCfdi,
-    // concepto
-    c.claveProdServ,
-    String(c.cantidad),
-    c.claveUnidad,
-    c.descripcion.toUpperCase(),
-    f(c.valorUnitario),
-    f(base),
-    c.objetoImp,
   ];
-  if (c.objetoImp === '02') {
-    campos.push(f(base), '002', 'Tasa', `${s.tasaIva.toFixed(6)}`, f(iva));
+  for (const c of s.conceptos) {
+    campos.push(
+      c.claveProdServ,
+      String(c.cantidad),
+      c.claveUnidad,
+      c.descripcion.toUpperCase(),
+      seis(c.valorUnitario),
+      seis(c.valorUnitario * c.cantidad),
+      c.objetoImp,
+    );
+    if (c.objetoImp === '02') {
+      campos.push(seis(c.valorUnitario * c.cantidad), '002', 'Tasa', s.tasaIva.toFixed(6), seis(c.valorUnitario * c.cantidad * s.tasaIva));
+    }
   }
-  campos.push(f(iva)); // TotalImpuestosTrasladados (traslados)
-  return campos.join('|').replace(/^/, '|').replace(/$/, '|');
+  if (s.conceptos.some((c) => c.objetoImp === '02')) {
+    campos.push(seis(iva)); // TotalImpuestosTrasladados
+  }
+  return `|${campos.join('|')}|`;
 }
 
 export function sellar(cadena: string, privateKey: CsdCargado['privateKey']): string {
@@ -98,18 +107,28 @@ export function sellar(cadena: string, privateKey: CsdCargado['privateKey']): st
 }
 
 /** XML CFDI 4.0 sin timbrar (lo timbra el PAC). */
-export function construirXmlSinTimbrar(s: SolicitudTimbrado, csd: CsdCargado, sello: string, subtotal: number, total: number): string {
-  const f = (n: number) => n.toFixed(6);
-  const base = s.concepto.valorUnitario * s.concepto.cantidad;
-  const iva = base * s.tasaIva;
-  const conTraslados =
-    s.concepto.objetoImp === '02'
-      ? `<cfdi:Impuestos TotalImpuestosTrasladados="${dinero(iva)}"><cfdi:Traslados><cfdi:Traslado Base="${f(base)}" Impuesto="002" TipoFactor="Tasa" TasaOCuota="${s.tasaIva.toFixed(6)}" Importe="${f(iva)}"/></cfdi:Traslados></cfdi:Impuestos>`
+export function construirXmlSinTimbrar(s: SolicitudTimbrado, csd: CsdCargado, sello: string): string {
+  const { subtotal, iva, total } = importesDe(s);
+  const conceptos = s.conceptos
+    .map((c: ConceptoCfdi) => {
+      const traslados =
+        c.objetoImp === '02'
+          ? `<cfdi:Impuestos><cfdi:Traslados><cfdi:Traslado Base="${seis(c.valorUnitario * c.cantidad)}" Impuesto="002" TipoFactor="Tasa" TasaOCuota="${s.tasaIva.toFixed(6)}" Importe="${seis(c.valorUnitario * c.cantidad * s.tasaIva)}"/></cfdi:Traslados></cfdi:Impuestos>`
+          : '';
+      return `<cfdi:Concepto ClaveProdServ="${esc(c.claveProdServ)}" Cantidad="${c.cantidad}" ClaveUnidad="${esc(c.claveUnidad)}" Descripcion="${esc(c.descripcion.toUpperCase())}" ValorUnitario="${seis(c.valorUnitario)}" Importe="${seis(c.valorUnitario * c.cantidad)}" ObjetoImp="${c.objetoImp}">${traslados}</cfdi:Concepto>`;
+    })
+    .join('');
+  const impuestos =
+    s.conceptos.some((c) => c.objetoImp === '02')
+      ? `<cfdi:Impuestos TotalImpuestosTrasladados="${dinero(iva)}"><cfdi:Traslados>${s.conceptos
+          .filter((c) => c.objetoImp === '02')
+          .map((c) => `<cfdi:Traslado Base="${seis(c.valorUnitario * c.cantidad)}" Impuesto="002" TipoFactor="Tasa" TasaOCuota="${s.tasaIva.toFixed(6)}" Importe="${seis(c.valorUnitario * c.cantidad * s.tasaIva)}"/>`)
+          .join('')}</cfdi:Traslados></cfdi:Impuestos>`
       : '';
   return `<?xml version="1.0" encoding="UTF-8"?>
 <cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" Version="4.0"${s.serie ? ` Serie="${esc(s.serie)}"` : ''} Folio="${esc(s.folio)}" Fecha="${new Date().toISOString().replace(/\.\d{3}Z$/, '')}" FormaPago="${s.formaPago}" NoCertificado="${csd.noCertificado}" Certificado="${csd.certificadoB64}" SubTotal="${dinero(subtotal)}" Moneda="${esc(s.moneda)}" ${s.tipoCambio ? `TipoCambio="${s.tipoCambio}" ` : ''}Total="${dinero(total)}" TipoDeComprobante="I" Exportacion="${s.exportacion}" MetodoPago="${s.metodoPago}" LugarExpedicion="${esc(s.emisor.lugarExpedicion)}" Sello="${sello}">
   <cfdi:Emisor Rfc="${esc(s.emisor.rfc)}" Nombre="${esc(limpiarRazonSocial(s.emisor.nombre))}" RegimenFiscal="${esc(s.emisor.regimenFiscal)}"/>
   <cfdi:Receptor Rfc="${esc(s.receptor.rfc)}" Nombre="${esc(limpiarRazonSocial(s.receptor.razonSocial))}" DomicilioFiscalReceptor="${esc(s.receptor.cp)}" RegimenFiscalReceptor="${esc(s.receptor.regimen)}" UsoCFDI="${esc(s.receptor.usoCfdi)}"/>
-  <cfdi:Conceptos><cfdi:Concepto ClaveProdServ="${esc(s.concepto.claveProdServ)}" Cantidad="${s.concepto.cantidad}" ClaveUnidad="${esc(s.concepto.claveUnidad)}" Descripcion="${esc(s.concepto.descripcion.toUpperCase())}" ValorUnitario="${f(s.concepto.valorUnitario)}" Importe="${f(base)}" ObjetoImp="${s.concepto.objetoImp}"/></cfdi:Conceptos>${conTraslados}
+  <cfdi:Conceptos>${conceptos}</cfdi:Conceptos>${impuestos}
 </cfdi:Comprobante>`;
 }

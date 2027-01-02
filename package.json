@@ -29,7 +29,9 @@
     "metricas": "tsx src/cli/metricas.ts",
     "test:pac-mock": "node --import tsx --test test/aceptacion/pac-emision-mock.spec.ts",
     "test:api-mock": "node --import tsx --test test/aceptacion/api-mock.spec.ts",
-    "test:vault-mock": "node --import tsx --test test/aceptacion/vault-mock.spec.ts"
+    "test:vault-mock": "node --import tsx --test test/aceptacion/vault-mock.spec.ts",
+    "test:oxxogas-mock": "node --import tsx --test test/aceptacion/oxxogas-mock.spec.ts",
+    "test:navegador": "node --import tsx --test test/aceptacion/soltec-mock.spec.ts test/aceptacion/oxxogas-mock.spec.ts"
   },
   "dependencies": {
     "better-sqlite3": "^12.2.0",

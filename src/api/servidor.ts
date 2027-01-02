@@ -154,6 +154,19 @@ export function crearServidorApi(opts: OpcionesApi): { servidor: Server; url: st
                 estacion: String(c.estacion ?? ''),
                 fecha: typeof c.fecha === 'string' ? c.fecha : new Date().toISOString().slice(0, 10),
                 total: Number(c.total ?? 0),
+                // Desglose por línea del OCR (opcional; la emisión propia lo exige coherente con total)
+                ...(Array.isArray(c.conceptos) && c.conceptos.length > 0
+                  ? {
+                      conceptos: (c.conceptos as Array<Record<string, unknown>>).map((x) => ({
+                        claveProdServ: String(x.claveProdServ ?? x.clave_prod_serv ?? '01010101'),
+                        cantidad: Number(x.cantidad ?? 1),
+                        claveUnidad: String(x.claveUnidad ?? x.clave_unidad ?? 'H87'),
+                        descripcion: String(x.descripcion ?? 'VENTA'),
+                        valorUnitario: Number(x.valorUnitario ?? x.valor_unitario ?? 0),
+                        objetoImp: (x.objetoImp ?? x.objeto_imp ?? '02') as '01' | '02' | '03',
+                      })),
+                    }
+                  : {}),
               },
               rfc,
             });
