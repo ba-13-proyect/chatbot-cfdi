@@ -1,0 +1,17 @@
+{
+  "generadoEn": "2026-12-31T03:01:05.086Z",
+  "portal": "facturasoltec.com",
+  "tituloFinal": "Facturación Soltec",
+  "urlFinal": "https://facturasoltec.com/",
+  "resumen": {
+    "erroresConsola": 0,
+    "erroresPagina": 0,
+    "solicitudesFallidas": 0,
+    "respuestasHttpError": 0,
+    "erroresInterfaz": 0,
+    "telemetria": 0
+  },
+  "llamadasApi": {
+    "FACTURACION POST https://facturasoltec.com/cdn-cgi/rum": 1
+  }
+}

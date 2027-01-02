@@ -1,0 +1,28 @@
+{
+  "generadoEn": "2026-12-31T16:13:16.581Z",
+  "portal": "facturasoltec.com",
+  "tituloFinal": "Facturación Soltec",
+  "urlFinal": "https://facturasoltec.com/",
+  "resumen": {
+    "erroresConsola": 0,
+    "erroresPagina": 0,
+    "solicitudesFallidas": 1,
+    "respuestasHttpError": 0,
+    "erroresInterfaz": 0,
+    "telemetria": 0,
+    "telemetriaInterna": 3
+  },
+  "llamadasApi": {
+    "NAVEGACION GET https://facturasoltec.com/": 1,
+    "FACTURACION POST https://facturasoltec.com/inicio/validaFacturaEnLinea": 1,
+    "VALIDACION_TICKET POST https://facturasoltec.com/inicio/validaDatosTicketPruebas": 1,
+    "VALIDACION_RECEPTOR POST https://facturasoltec.com/inicio/getRegimenFiscal": 1,
+    "FACTURACION POST https://facturasoltec.com/inicio/getUsosCfdi": 1,
+    "NAVEGACION POST https://facturasoltec.com/inicio/guardaDatosTicket": 1,
+    "NAVEGACION GET https://facturasoltec.com/inicio/genera_factura_en_linea_dynamodb/5155274": 3,
+    "NAVEGACION GET https://facturasoltec.com/inicio/edita_factura/5155274/0704989000012": 1,
+    "VALIDACION_TICKET POST https://facturasoltec.com/inicio/getRegimenFiscalPorLongitud": 1,
+    "NAVEGACION POST https://facturasoltec.com/inicio/actualizaDatosTicket": 2,
+    "NAVEGACION GET https://facturasoltec.com/inicio/ticket_en_datos_ticket/5155274/0704989000012": 1
+  }
+}
