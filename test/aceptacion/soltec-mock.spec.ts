@@ -39,7 +39,7 @@ const RECEPTOR = {
   email: 'demo@ejemplo.mx',
 };
 
-const OMITIR = process.env.SOLTEC_SKIP === '1';
+const OMITIR = process.env.SOLTEC_SKIP === '1' || process.env.SIN_NAVEGADOR === '1';
 
 function nuevaSolicitud(folio: string, evento: string, total = 78.75): SolicitudNueva {
   return {

@@ -93,3 +93,54 @@ test('pac-mock: segunda solicitud del mismo folio+receptor reutiliza el timbre (
   assert.equal(obtenerSolicitud(db, s2.id)!.uuid, obtenerSolicitud(db, s1.id)!.uuid);
   assert.equal(pac.emisores(), 1, 'el PAC no timbra dos veces la misma llave de negocio');
 });
+
+test('pac-mock: desglose multi-línea del ticket y guarda de consistencia', async (t) => {
+  const pac = crearPacSimulado();
+  const db = abrirDb(join(mkdtempSync(join(tmpdir(), 'pac-')), 'pac3.db'));
+  t.after(() => db.close());
+  const deps = {
+    registro: crearRegistro({ pac: { cliente: pac, emisor: EMISOR } }),
+    canal: new CanalConsola(),
+    log: () => undefined,
+  };
+  registrarReceptor(db, {
+    rfc: RFC, razonSocial: 'RECEPTOR DEMO', cp: '37000', regimen: '612', usoCfdi: 'G03', email: 'demo@ejemplo.mx',
+  });
+
+  // Dos líneas: 100 + 200 netos + 16% = 348.00 total del ticket
+  const ok = solicitarFacturaReceptor(db, deps, {
+    eventoOrigenId: 'pac-3a',
+    ticket: {
+      comercio: 'emision-propia', folio: 'VTA-3003', estacion: 'LOCAL', fecha: '2027-01-02', total: 348,
+      conceptos: [
+        { claveProdServ: '01010101', cantidad: 1, claveUnidad: 'H87', descripcion: 'producto uno', valorUnitario: 100 },
+        { claveProdServ: '01010102', cantidad: 2, claveUnidad: 'H87', descripcion: 'producto dos', valorUnitario: 100 },
+      ],
+    },
+    rfc: RFC,
+  }).solicitud;
+  await drenarCola(db, deps);
+  const final = obtenerSolicitud(db, ok.id)!;
+  assert.equal(final.estado, 'COMPLETED');
+  const xml = obtenerDocumento(db, ok.id, 'XML')!.contenido.toString();
+  assert.match(xml, /producto uno|PRODUCTO UNO/i);
+  assert.match(xml, /producto dos|PRODUCTO DOS/i);
+  assert.equal(pac.emisores(), 1);
+
+  // Desglose que NO cuadra con el total → intervención humana, sin timbrar
+  const mal = solicitarFacturaReceptor(db, deps, {
+    eventoOrigenId: 'pac-3b',
+    ticket: {
+      comercio: 'emision-propia', folio: 'VTA-3004', estacion: 'LOCAL', fecha: '2027-01-02', total: 500,
+      conceptos: [
+        { claveProdServ: '01010101', cantidad: 1, claveUnidad: 'H87', descripcion: 'linea unica', valorUnitario: 100 },
+      ],
+    },
+    rfc: RFC,
+  }).solicitud;
+  await drenarCola(db, deps);
+  const finalMal = obtenerSolicitud(db, mal.id)!;
+  assert.equal(finalMal.estado, 'AWAITING_HUMAN', 'el desglose inconsistente exige revisión, no falla terminal');
+  assert.match(finalMal.motivoHumano ?? '', /CONCEPTOS_NO_CUADRAN/);
+  assert.equal(pac.emisores(), 1, 'nunca se timbra un desglose inconsistente');
+});
