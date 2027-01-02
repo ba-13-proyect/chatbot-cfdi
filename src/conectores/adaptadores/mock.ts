@@ -21,6 +21,7 @@ export const DESCRIPTOR_MOCK: ConectorDescriptor = {
   limiteConcurrencia: 2,
   habilitado: true,
   notas: 'Conector de laboratorio contra el portal simulado del M1.',
+  emisorRfc: 'MOK123456ABC', // el emisor del CFDI que produce el portal simulado
 };
 
 const TIMEOUT_EMISION_MS = 1200;

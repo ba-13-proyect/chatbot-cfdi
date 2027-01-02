@@ -82,13 +82,16 @@ export interface ConectorDescriptor {
   id: string;
   proveedor: string;
   comercio: string;
-  metodo: 'HTTP' | 'BROWSER' | 'CORREO';
+  metodo: 'HTTP' | 'BROWSER' | 'CORREO' | 'API';
   version: string;
   camposRequeridos: string[];
   politicaSesion: 'EXCLUSIVA' | 'COMPARTIDA';
   limiteConcurrencia: number;
   habilitado: boolean;
   notas?: string;
+  /** RFC del emisor esperado en el CFDI (validación documental). Opcional:
+   *  se declara cuando el comercio real queda confirmado con evidencia. */
+  emisorRfc?: string;
 }
 
 export interface EventoHistorial {

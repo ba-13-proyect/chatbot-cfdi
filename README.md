@@ -9,7 +9,7 @@ Núcleo transaccional de una plataforma de facturación CFDI para múltiples com
 | Milestone | Contenido | Estado |
 |---|---|---|
 | **M1** | Núcleo transaccional + portal mock + suite de 15 casos | ✅ Cerrado: 15/15, `kill -9` sin duplicar emisión, reanudación idempotente |
-| **M2** | Primer conector real facturando un ticket controlado (regresión M1 en verde) | 🔄 **Conector Soltec v0.9 implementado** (`src/conectores/adaptadores/soltec.ts`, modalidad navegador, opt-in con `SOLTEC_HABILITADO=1`) + suite E2E contra portal simulado con la forma de Soltec (`npm run test:soltec`, ver `docs/hallazgos/soltec-similares.md`). Pendiente: corrida controlada con ticket real (corrida de captura) |
+| **M2** | Producto usable centrado en el receptor + primer conector real facturando un ticket controlado | 🔄 Flujo de producto completo (CLIs) + **API HTTP** para el frontend/Twilio + **emisión propia vía PAC** (Finkok, sellado CSD verificado en local) + **Session Vault cifrado** + **catálogo de 105 comercios** (detección por texto OCR) + **métricas de cobertura** + **despliegue Docker**. Conector Soltec v0.9 sin validar real. Suites mock: 23 aprobadas |
 | **M3** | Conector Playwright con sesión persistente + Session Vault | Pendiente. Office Depot (ITU+CAPTCHA → formulario) apunta a modalidad asistida con `AWAITING_HUMAN` |
 | **M4** | Document Store + validador + entrega real de canal | Parcial: store/validador/entrega reintentable existen desde M1; falta el canal real (mailer/WhatsApp) |
 | **M5** | Portal Intelligence (Crawlee + DeepSeek generando borradores) | Parcialmente adelantado: evidencia por corrida (`data/evidencia/…`) + fichas de hallazgos (`docs/hallazgos/…`) ya operan; falta Crawlee y generación asistida |
@@ -180,46 +180,133 @@ La evidencia es difible entre corridas: si el portal cambia, una nueva observaci
 se compara con la anterior (Portal Intelligence, §10.2).
 
 
-## Conector Soltec (M2) — primer conector real
+## Flujo de producto — el receptor al centro
 
-`src/conectores/adaptadores/soltec.ts` implementa el contrato completo
-(verificar/emitir/consultar/recuperar XML y PDF) contra el flujo observado de
-facturasoltec.com (docs/hallazgos/soltec-similares.md): formularios de página
-completa POST→303, sin API JSON. Modalidad **navegador** (las respuestas son
-HTML y la sesión vive en cookies); cada paso del contrato abre su propio
-flujo, así que una reanudación tras ISSUE_UNKNOWN consulta
-(`ticket_en_datos_ticket/{id}`) en lugar de re-emitir.
+El dominio del producto es el RECEPTOR: su perfil fiscal y sus facturas de
+muchos comercios. La máquina de estados y la cola son el motor, no el
+producto; los conectores son candidatos intercambiables (HTTP, navegador,
+correo) detrás del mismo flujo. Recorrido usable de punta a punta:
 
-Reglas de seguridad:
-- **Opt-in explícito**: el conector solo se registra con `SOLTEC_HABILITADO=1`
-  (o `soltecUrl` explícita en pruebas). Nunca por accidente contra el portal real.
-- **Sin resolución de CAPTCHA**: un desafío detectado deriva a
-  `ErrorIntervencionHumana` → la solicitud queda `AWAITING_HUMAN`.
-- **Evidencia por corrida y por paso** en `data/evidencia/soltec-conector/`
-  (bitácora JSONL + capturas; fuera de Git porque contiene datos personales).
+```powershell
+# 1) Registrar al receptor (UNA vez; datos de su Constancia de Situación Fiscal)
+npm run receptor -- --rfc <RFC> --razon "<NOMBRE O RAZÓN SOCIAL>" --cp <CP> --regimen <RÉGIMEN> --uso <USO_CFDI> --email <CORREO>
+npm run receptor -- --lista
 
-### Pruebas sin tocar el portal real
+# 2) Ingresar el ticket recibido (el operador solo captura el ticket)
+npm run facturar -- --rfc <RFC> --comercio <comercio> --folio <FOLIO> --estacion <ESTACIÓN> --total <IMPORTE> --procesar
+#    (sin --procesar: dejar `npm run worker` corriendo en otra terminal)
 
-`npm run test:soltec` corre la suite E2E contra el **portal simulado con la
-forma de Soltec** (`test/portal-mock/soltec.ts`): emisión completa por
-navegador → `COMPLETED` con XML/PDF validados, idempotencia de negocio (dos
-solicitudes del mismo ticket → una emisión) y ticket inexistente →
-`FAILED_FINAL`. Requiere navegador local (`npx playwright install chromium`
-o el canal msedge); en CI sin navegador: `SOLTEC_SKIP=1`.
+# 3) Ver estados y pendientes del receptor (su bandeja)
+npm run bandeja -- --rfc <RFC>
 
-### Corrida controlada con ticket real (pendiente de M2)
+# 4) Entregar/consultar XML y PDF organizados por receptor
+npm run documentos -- --rfc <RFC> --salida facturacion/
 
-Con un ticket nuevo de Farmacias Similares (folio = código de barras,
-estación = ClaveSimi de la tienda impresa en el ticket):
+# 5) Avisos al ADMINISTRADOR: qué exige decisión humana
+npm run admin              # intervenciones humanas, fallos terminales, reintentos agotados
+npm run admin -- --atender <id>
+```
+
+Notas del recorrido:
+- El aviso al RECEPTOR es la entrega misma (canal consola hoy; WhatsApp/correo en M4).
+- El aviso al ADMINISTRADOR es durable y explícito: atender un aviso no re-emite;
+  la reanudación segura (consultar antes de emitir) la define la máquina de estados.
+- El perfil actualiza sin mutar lo ya emitido: cada solicitud guarda copia de los
+  datos con los que se facturó (inmutabilidad transaccional).
+- Los documentos se validan de verdad al recuperarse: estructura CFDI 4.0
+  (Emisor, Receptor, Conceptos, Timbre), UUID, RFC del receptor, total contra el
+  ticket y —si el descriptor del conector lo declara— RFC del emisor esperado.
+
+## Estado honesto de validación (mock ≠ real)
+
+| Pieza | Qué corre | Estado |
+|---|---|---|
+| M1 · 15 casos (§11.1) | Portal simulado local | 15/15 aprobadas (simuladas) |
+| Soltec · maquinaria común | Portal simulado con la forma de Soltec (`npm run test:soltec-mock`) | 3/3 aprobadas (simuladas) |
+| Flujo de receptor | Portal simulado local (`npm run test:flujo-mock`) | 2/2 aprobadas (simuladas) |
+| Conector Soltec v0.9 | **facturasoltec.com real** | ⚠️ implementado, SIN validar de extremo a extremo |
+| UUID/descargas reales | — | ⚠️ pendientes de confirmar (correo del receptor o corrida) |
+
+Ninguna de las suites anteriores toca portales reales: todas usan servidores
+locales con la cabecera `x-portal-simulado: 1`. La corrida REAL es un proceso
+aparte, opt-in, que no forma parte de `npm test`:
 
 ```powershell
 $env:SOLTEC_HABILITADO = "1"
-npm run enviar -- --comercio farmacias-similares --folio <CODIGO_DE_BARRAS> --estacion 71126 --total <TOTAL> --rfc <RFC> --razon "<RAZON O NOMBRE>" --cp <CP> --regimen <REGIMEN> --uso <USO> --email <CORREO>
-npm run worker
-npm run estado -- --id <ID>
+npm run real:soltec -- --rfc <RFC_REGISTRADO> --folio <CODIGO_DE_BARRAS> --estacion 71126 --total <IMPORTE>
+#    pide confirmación interactiva (o --si) y deja evidencia identificable en
+#    data/evidencia/soltec-conector/<marca>/ + id de solicitud para npm run estado
 ```
 
-La primera corrida real es **corrida de captura**: los selectores provienen de
-los cuerpos POST observados y la bitácora delimita cualquier diferencia para
-ajustar sin adivinar. Con `SOLTEC_BROWSER_PATH` se puede apuntar a un
-ejecutable concreto del navegador.
+La primera corrida real es de **captura**: los selectores del conector provienen
+de los cuerpos POST observados y la bitácora delimita cualquier diferencia.
+Con `SOLTEC_BROWSER_PATH` se apunta a un ejecutable concreto del navegador.
+
+## Conector Soltec — candidato de M2 (no el alcance del producto)
+
+`src/conectores/adaptadores/soltec.ts` (modalidad navegador, v0.9): contrato
+completo contra el flujo observado (docs/hallazgos/soltec-similares.md).
+Reglas: opt-in con `SOLTEC_HABILITADO=1`; sin resolución de CAPTCHA (un
+desafío deriva a `AWAITING_HUMAN`); evidencia por corrida y por paso en
+`data/evidencia/soltec-conector/` (fuera de Git: contiene datos personales).
+Cada paso del contrato abre su propio flujo, así `consultarEmision` nunca
+re-emite (reanudabilidad nativa por `idDatosTicket`).
+
+La suite `test:soltec-mock` verifica esa maquinaria contra el simulado
+(`test/portal-mock/soltec.ts`): emisión completa → `COMPLETED` con XML/PDF
+validados; doble solicitud → una emisión; ticket inválido → `FAILED_FINAL`.
+Requiere navegador local (canal msedge o `npx playwright install chromium`);
+en CI sin navegador: `SOLTEC_SKIP=1`.
+
+## Backend comercial — módulos construidos (M2+)
+
+### API HTTP (`npm run api`)
+El backend que consume el frontend/Twilio (semana 1). Autenticación por
+`X-API-Key` (obligatoria: sin `API_CLAVE` el servidor rechaza arrancar).
+
+| Endpoint | Uso |
+|---|---|
+| `GET /healthz` | latido (sin auth) |
+| `POST /api/receptores` | alta/actualización del perfil del receptor |
+| `GET /api/receptores` | perfiles registrados |
+| `POST /api/tickets?esperar=1` | ingreso de ticket; detecta el comercio por `textoOCR` contra el catálogo; SIN conector queda como demanda `AWAITING_HUMAN` (`SIN_CONECTOR`); `esperar=1` resuelve en línea |
+| `GET /api/solicitudes?rfc=` | bandeja del receptor |
+| `GET /api/solicitudes/:id` | detalle + línea de tiempo |
+| `GET /api/solicitudes/:id/documentos/XML\|PDF` | descarga de documentos |
+| `GET /api/admin/avisos` · `POST /api/admin/avisos/:id/atender` | avisos del administrador |
+| `GET /api/metricas` | cobertura real del producto |
+| `GET /api/catalogo?texto=` | búsqueda de comercio por texto (enlaza con el OCR) |
+
+### Emisión propia vía PAC (`src/pac/`)
+Modalidad API del documento de arquitectura, probada por el donante con
+Finkok/Kontaia. **Sellado CSD verificado en local** (certificado demo SAT
+`EKU9003173C9` en `certs-demo/`, distribución pública): cadena original
+Anexo 20, sello RSA-SHA256, XML 4.0. El timbrado real exige cuenta Finkok
+por entorno (`PAC_HABILITADO=1` + `FINKOK_*` + `EMISOR_*`). El conector
+`pac-propio` (comercio `emision-propia`) corre por toda la máquina de
+estados: idempotencia, documentos, validación (incluye emisor esperado),
+entrega y métricas. Limitación honesta: concepto único derivado del total;
+el desglose por línea llega con la ingesta del OCR.
+
+### Session Vault (`src/vault/`)
+Sesiones de portales cifradas AES-256-GCM, aisladas por (cuenta, conector),
+con expiración, invalidación por cuenta y rotación de clave. Corrige las
+carencias de `save-session.js` del donante (plano, global, sin expiración).
+
+### Catálogo de comercios (`src/conectores/catalogo.ts`)
+105 comercios importados VERBATIM del catálogo del donante KlientIA (RFC
+emisor + URL de portal + patrones + campos requeridos). Ninguno se habilita
+por estar listado: son candidatos. `detectarComercio(textoOCR)` alimenta la
+ruta `/api/tickets` sin `comercio`, y el catálogo aparece en `/api/metricas`
+(cobertura = conectores validados, no tamaño de catálogo).
+
+### Métricas de cobertura (`npm run metricas` · `GET /api/metricas`)
+La medida real de avance: % de solicitudes que fluyen solas de extremo a
+extremo (sin pasar por AWAITING_HUMAN, consultando el historial), %
+asistidas, fallidas, latencia mediana/p95, pendientes humanos y porcentaje
+por comercio — cobertura del producto, no cantidad de pruebas.
+
+### Despliegue
+`Dockerfile` + `docker-compose.yml` (api + worker con volumen `datos/`) y
+`scripts-deploy/respaldo.sh` (respaldo consistente SQLite con retención
+7 diarios + 4 semanales). `data/` jamás va en la imagen ni en Git.

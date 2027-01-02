@@ -121,3 +121,9 @@ export function contarTrabajosEnEstado(db: DB, estados: EstadoTrabajo[]): number
   const r = db.prepare(`SELECT COUNT(*) AS n FROM trabajos WHERE estado IN (${marcas})`).get(...estados) as { n: number };
   return r.n;
 }
+
+/** Trabajos suspendidos (esperan decisión humana) — vista del administrador. */
+export function trabajosSuspendidos(db: DB): TrabajoInfo[] {
+  const filas = db.prepare("SELECT * FROM trabajos WHERE estado = 'SUSPENDIDO' ORDER BY creado_en ASC").all() as Record<string, unknown>[];
+  return filas.map(filaATrabajo);
+}

@@ -1,7 +1,7 @@
 {
   "name": "plataforma-cfdi",
   "version": "0.1.0",
-  "description": "Plataforma de facturación CFDI — M1: núcleo transaccional (máquina de estados, idempotencia, cola durable, scheduler con cuotas y portal mock)",
+  "description": "Plataforma de facturación CFDI — receptor al centro: núcleo transaccional, conector Soltec (candidato), emisión propia PAC, API HTTP, catálogo de comercios",
   "type": "module",
   "private": true,
   "engines": {
@@ -9,15 +9,27 @@
   },
   "scripts": {
     "demo": "tsx src/cli/demo.ts",
+    "receptor": "tsx src/cli/receptor.ts",
+    "facturar": "tsx src/cli/facturar.ts",
+    "bandeja": "tsx src/cli/bandeja.ts",
+    "documentos": "tsx src/cli/documentos.ts",
+    "admin": "tsx src/cli/admin.ts",
     "enviar": "tsx src/cli/enviar.ts",
     "worker": "tsx src/cli/worker.ts",
     "estado": "tsx src/cli/estado.ts",
+    "real:soltec": "tsx src/cli/real-soltec.ts",
     "mock": "tsx test/portal-mock/servidor.ts",
     "test": "node --import tsx --test test/aceptacion/casos.spec.ts",
-    "test:soltec": "node --import tsx --test test/aceptacion/soltec-conector.spec.ts",
+    "test:soltec-mock": "node --import tsx --test test/aceptacion/soltec-mock.spec.ts",
+    "test:flujo-mock": "node --import tsx --test test/aceptacion/flujo-receptor-mock.spec.ts",
     "test:office-depot": "tsx test/diagnostico/office-depot.ts",
     "test:observador": "tsx test/diagnostico/portal-observador.ts",
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "api": "tsx src/cli/api.ts",
+    "metricas": "tsx src/cli/metricas.ts",
+    "test:pac-mock": "node --import tsx --test test/aceptacion/pac-emision-mock.spec.ts",
+    "test:api-mock": "node --import tsx --test test/aceptacion/api-mock.spec.ts",
+    "test:vault-mock": "node --import tsx --test test/aceptacion/vault-mock.spec.ts"
   },
   "dependencies": {
     "better-sqlite3": "^12.2.0",

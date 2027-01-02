@@ -9,6 +9,9 @@ import type { Conector } from './contrato';
 import { crearConectorMock, DESCRIPTOR_MOCK } from './adaptadores/mock';
 import { crearConectorPetro7, DESCRIPTOR_PETRO7 } from './adaptadores/petro7';
 import { crearConectorSoltec, DESCRIPTOR_SOLTEC } from './adaptadores/soltec';
+import { crearConectorPacPropio, DESCRIPTOR_PAC_PROPIO } from './adaptadores/pac-propio';
+import { configFinkokDesdeEntorno, crearPacFinkok } from '../pac/finkok';
+import type { PacClient } from '../pac/contrato';
 
 export interface EntradaConector {
   descriptor: ConectorDescriptor;
@@ -44,6 +47,8 @@ export interface OpcionesRegistro {
    * SOLTEC_PORTAL_URL) porque emite CFDI reales.
    */
   soltecUrl?: string;
+  /** Emisión propia vía PAC para pruebas (cliente inyectado). */
+  pac?: { cliente: PacClient; emisor: { rfc: string; nombre: string; regimenFiscal: string; lugarExpedicion: string } };
 }
 
 export function crearRegistro(opts: OpcionesRegistro = {}): RegistroConectores {
@@ -65,6 +70,30 @@ export function crearRegistro(opts: OpcionesRegistro = {}): RegistroConectores {
     registro.registrar({
       descriptor: { ...DESCRIPTOR_SOLTEC, habilitado: true },
       conector: crearConectorSoltec({ baseUrl: soltecUrl }),
+    });
+  }
+  if (opts.pac) {
+    registro.registrar({
+      descriptor: { ...DESCRIPTOR_PAC_PROPIO, habilitado: true, emisorRfc: opts.pac.emisor.rfc },
+      conector: crearConectorPacPropio(opts.pac.cliente, opts.pac.emisor),
+    });
+  } else if (process.env.PAC_HABILITADO === '1') {
+    const cfg = configFinkokDesdeEntorno();
+    if (!cfg) {
+      throw new Error('PAC_HABILITADO=1 sin configuración completa: se exige FINKOK_USUARIO, FINKOK_PASSWORD, EMISOR_CER, EMISOR_KEY, EMISOR_CSD_PASSWORD (ver .env.example)');
+    }
+    const emisor = {
+      rfc: process.env.EMISOR_RFC ?? '',
+      nombre: process.env.EMISOR_NOMBRE ?? '',
+      regimenFiscal: process.env.EMISOR_REGIMEN ?? '601',
+      lugarExpedicion: process.env.EMISOR_LUGAR_EXPEDICION ?? '00000',
+    };
+    if (!emisor.rfc || !emisor.nombre) {
+      throw new Error('PAC_HABILITADO=1 sin EMISOR_RFC/EMISOR_NOMBRE');
+    }
+    registro.registrar({
+      descriptor: { ...DESCRIPTOR_PAC_PROPIO, habilitado: true, emisorRfc: emisor.rfc },
+      conector: crearConectorPacPropio(crearPacFinkok(cfg), emisor),
     });
   }
   return registro;

@@ -102,12 +102,12 @@ async function leerCuerpo(req: IncomingMessage): Promise<URLSearchParams> {
 }
 
 function html(res: ServerResponse, codigo: number, cuerpo: string): void {
-  res.writeHead(codigo, { 'content-type': 'text/html; charset=utf-8' });
+  res.writeHead(codigo, { 'content-type': 'text/html; charset=utf-8', 'x-portal-simulado': '1' });
   res.end(cuerpo);
 }
 
 function redirigir(res: ServerResponse, ubicacion: string): void {
-  res.writeHead(303, { location: ubicacion });
+  res.writeHead(303, { location: ubicacion, 'x-portal-simulado': '1' });
   res.end();
 }
 

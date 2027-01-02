@@ -1,0 +1,17 @@
+services:
+  api:
+    build: .
+    ports: ["3000:3000"]
+    env_file: .env
+    volumes:
+      - datos:/app/data
+    restart: unless-stopped
+  worker:
+    build: .
+    command: ["npx", "tsx", "src/cli/worker.ts"]
+    env_file: .env
+    volumes:
+      - datos:/app/data
+    restart: unless-stopped
+volumes:
+  datos:

@@ -223,7 +223,12 @@ export async function ejecutarSolicitud(db: DB, solicitudId: string, deps: Deps)
   }
   const xml = obtenerDocumento(db, s.id, 'XML')!;
   const pdf = obtenerDocumento(db, s.id, 'PDF')!;
-  const errores = validarDocumentosDeSolicitud(xml.contenido, pdf.contenido, obtenerSolicitud(db, s.id)!);
+  // Emisor esperado: si el descriptor del conector declara el RFC del comercio,
+  // un CFDI emitido por otro emisor no pasa la validación documental.
+  const entradaConector = s.conectorId ? deps.registro.obtener(s.conectorId) : null;
+  const errores = validarDocumentosDeSolicitud(xml.contenido, pdf.contenido, obtenerSolicitud(db, s.id)!, {
+    emisorEsperado: entradaConector?.descriptor.emisorRfc,
+  });
   if (errores.length > 0) {
     aw(db, s.id, `DISCREPANCIA_XML:${errores.join('; ')}`);
   }

@@ -1,5 +1,9 @@
 /**
- * Conector Soltec (BROWSER) — primer conector real del M2.
+ * Conector Soltec (BROWSER) — candidato de M2. Implementado contra el flujo
+ * observado pero AÚN NO VALIDADO de extremo a extremo contra el portal real:
+ * lo único validado por suites es la maquinaria común, contra el simulado
+ * (test/aceptacion/soltec-mock.spec.ts). La corrida real es aparte
+ * (npm run real:soltec, opt-in, ticket controlado).
  *
  * Proveedor de facturación de Farmacias Similares (facturasoltec.com). El
  * flujo se reconstruyó con el observador el 31-dic-2026 y está mapeado en
@@ -55,9 +59,10 @@ export const DESCRIPTOR_SOLTEC: ConectorDescriptor = {
   limiteConcurrencia: 1,
   habilitado: false,
   notas:
-    'Primer conector real (M2). folio=código de barras del ticket, estacion=ClaveSimi (tienda). ' +
-    'Se activa con SOLTEC_HABILITADO=1 (opcional SOLTEC_PORTAL_URL y SOLTEC_BROWSER_PATH). ' +
-    'v0.9: primera corrida real = corrida de captura (ver docs/hallazgos/soltec-similares.md).',
+    'Candidato de M2, sin validar aún contra el portal real. folio=código de barras, ' +
+    'estacion=ClaveSimi (tienda). Opt-in: SOLTEC_HABILITADO=1 (+ SOLTEC_PORTAL_URL, ' +
+    'SOLTEC_BROWSER_PATH). Primera corrida real = corrida de captura ' +
+    '(docs/hallazgos/soltec-similares.md).',
 };
 
 // ── Bitácora de evidencia (por corrida y por paso) ──────────────────────

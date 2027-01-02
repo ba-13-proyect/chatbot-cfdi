@@ -92,6 +92,33 @@ CREATE TABLE IF NOT EXISTS entregas (
   ultimo_error  TEXT,
   entregado_en  TEXT
 );
+
+-- Perfil fiscal del receptor: centro del dominio del producto. Un receptor
+-- factura a MUCHOS comercios; los conectores son intercambiables detrás del
+-- flujo común (patrón profiles.ts del donante KlientIA).
+CREATE TABLE IF NOT EXISTS receptores (
+  rfc           TEXT PRIMARY KEY,
+  razon_social  TEXT NOT NULL,
+  cp            TEXT NOT NULL,
+  regimen       TEXT NOT NULL,
+  uso_cfdi      TEXT NOT NULL,
+  email         TEXT NOT NULL,
+  creado_en     TEXT NOT NULL,
+  actualizado_en TEXT NOT NULL
+);
+
+-- Avisos al administrador del sistema: intervenciones humanas, fallos
+-- terminales y reintentos agotados. El usuario recibe su notificación por el
+-- canal de entrega; estos avisos son del OPERADOR de la plataforma.
+CREATE TABLE IF NOT EXISTS avisos_admin (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  tipo          TEXT NOT NULL,
+  solicitud_id  TEXT,
+  mensaje       TEXT NOT NULL,
+  creado_en     TEXT NOT NULL,
+  atendido_en   TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_avisos_pendientes ON avisos_admin(atendido_en, creado_en);
 `;
 
 export function abrirDb(ruta: string): DB {

@@ -16,6 +16,7 @@ import { CUOTAS_POR_DEFECTO, Scheduler, type Cuotas } from './scheduler';
 import { aplicarEstado } from '../nucleo/solicitudes';
 import { ejecutarSolicitud, type Deps } from '../nucleo/orquestador';
 import { ErrorFatalTerminal, ErrorIntervencionHumana, ErrorTransitorio } from '../nucleo/errores';
+import { registrarAviso } from '../avisos/avisos';
 import type { TrabajoInfo } from '../nucleo/modelo';
 
 export interface OpcionesDrenaje {
@@ -70,6 +71,7 @@ async function ejecutarTrabajo(db: DB, deps: Deps, t: TrabajoInfo): Promise<void
     const mensaje = e instanceof Error ? e.message : String(e);
     if (e instanceof ErrorIntervencionHumana) {
       suspenderTrabajo(db, t.id, e.motivo);
+      registrarAviso(db, 'INTERVENCION_HUMANA', t.solicitudId, e.motivo);
       try {
         aplicarEstado(db, t.solicitudId, 'AWAITING_HUMAN', e.motivo);
       } catch {
@@ -77,10 +79,12 @@ async function ejecutarTrabajo(db: DB, deps: Deps, t: TrabajoInfo): Promise<void
       }
     } else if (e instanceof ErrorFatalTerminal) {
       fallarTrabajo(db, t.id, mensaje);
+      registrarAviso(db, 'FALLO_TERMINAL', t.solicitudId, mensaje);
     } else if (e instanceof ErrorTransitorio) {
       const r = reintentarTrabajo(db, t.id, mensaje);
       if (r.agotado) {
         suspenderTrabajo(db, t.id, 'REINTENTOS_AGOTADOS');
+        registrarAviso(db, 'REINTENTOS_AGOTADOS', t.solicitudId, mensaje);
         try {
           aplicarEstado(db, t.solicitudId, 'AWAITING_HUMAN', 'REINTENTOS_AGOTADOS');
         } catch {
@@ -91,6 +95,7 @@ async function ejecutarTrabajo(db: DB, deps: Deps, t: TrabajoInfo): Promise<void
       console.error(`[worker] error inesperado en trabajo ${t.id} (solicitud ${t.solicitudId}):`,
         e instanceof Error ? e.stack : e);
       fallarTrabajo(db, t.id, mensaje);
+      registrarAviso(db, 'FALLO_TERMINAL', t.solicitudId, `ERROR_INESPERADO:${mensaje}`);
       try {
         aplicarEstado(db, t.solicitudId, 'FAILED_FINAL', mensaje);
       } catch {
