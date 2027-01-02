@@ -1,0 +1,18 @@
+{
+  "generadoEn": "2026-12-31T02:10:07.519Z",
+  "portal": "facturacion.officedepot.com.mx",
+  "resumen": {
+    "erroresConsola": 4,
+    "erroresPagina": 1,
+    "solicitudesFallidas": 0,
+    "respuestasHttpError": 0,
+    "erroresInterfaz": 0,
+    "telemetria": 21
+  },
+  "llamadasApi": {
+    "FACTURACION GET https://facturacion.officedepot.com.mx/assets/config/officeProdActual.json": 1,
+    "FACTURACION POST https://facturacion.officedepot.com.mx/cdn-cgi/rum": 1,
+    "FACTURACION POST https://facturacion.officedepot.com.mx/gmetrics/ag/g/c": 1,
+    "VALIDACION_TICKET POST https://facturacion.officedepot.com.mx/facturacion-emision/invorch/invoicingOrch/validateItu": 1
+  }
+}

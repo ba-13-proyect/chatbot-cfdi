@@ -1,0 +1,8 @@
+{"ts":"2027-01-01T18:45:23.221Z","etapa":"BITACORA","mensaje":"paso=xml"}
+{"ts":"2027-01-01T18:45:23.665Z","etapa":"INICIO","mensaje":"portal=http://127.0.0.1:54873"}
+{"ts":"2027-01-01T18:45:24.202Z","etapa":"CAPTURA_OK","mensaje":"01-inicio"}
+{"ts":"2027-01-01T18:45:24.293Z","etapa":"CAPTURA_OK","mensaje":"02-tienda"}
+{"ts":"2027-01-01T18:45:24.440Z","etapa":"CAPTURA_OK","mensaje":"03-codigo"}
+{"ts":"2027-01-01T18:45:24.685Z","etapa":"CAPTURA_OK","mensaje":"04-veredicto"}
+{"ts":"2027-01-01T18:45:24.688Z","etapa":"VALIDACION","mensaje":"ticket ya facturado — pantalla final alcanzada"}
+{"ts":"2027-01-01T18:45:24.696Z","etapa":"DESCARGA_OK","mensaje":"xml=1300B uuid=ad805583-8b4e-4f3c-8cb4-2285dd2c7fbc"}

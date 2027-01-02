@@ -1,0 +1,8 @@
+{"ts":"2027-01-01T18:40:55.354Z","etapa":"BITACORA","mensaje":"paso=verificar"}
+{"ts":"2027-01-01T18:40:55.858Z","etapa":"INICIO","mensaje":"portal=http://127.0.0.1:61151"}
+{"ts":"2027-01-01T18:40:56.327Z","etapa":"CAPTURA_OK","mensaje":"01-inicio"}
+{"ts":"2027-01-01T18:40:56.557Z","etapa":"CAPTURA_OK","mensaje":"02-tienda"}
+{"ts":"2027-01-01T18:40:56.807Z","etapa":"CAPTURA_OK","mensaje":"03-codigo"}
+{"ts":"2027-01-01T18:40:56.987Z","etapa":"CAPTURA_OK","mensaje":"04-veredicto"}
+{"ts":"2027-01-01T18:40:56.992Z","etapa":"VALIDACION","mensaje":"pantalla no reconocida (título=\"Error\") — se clasifica NO_ENCONTRADO"}
+{"ts":"2027-01-01T18:40:57.028Z","etapa":"CAPTURA_OK","mensaje":"veredicto"}

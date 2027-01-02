@@ -1,0 +1,8 @@
+{"ts":"2027-01-01T18:45:18.036Z","etapa":"BITACORA","mensaje":"paso=verificar"}
+{"ts":"2027-01-01T18:45:18.501Z","etapa":"INICIO","mensaje":"portal=http://127.0.0.1:54873"}
+{"ts":"2027-01-01T18:45:19.043Z","etapa":"CAPTURA_OK","mensaje":"01-inicio"}
+{"ts":"2027-01-01T18:45:19.153Z","etapa":"CAPTURA_OK","mensaje":"02-tienda"}
+{"ts":"2027-01-01T18:45:19.309Z","etapa":"CAPTURA_OK","mensaje":"03-codigo"}
+{"ts":"2027-01-01T18:45:19.510Z","etapa":"CAPTURA_OK","mensaje":"04-veredicto"}
+{"ts":"2027-01-01T18:45:19.516Z","etapa":"VALIDACION","mensaje":"ticket válido — formulario fiscal desplegado"}
+{"ts":"2027-01-01T18:45:19.563Z","etapa":"CAPTURA_OK","mensaje":"veredicto"}

@@ -1,0 +1,42 @@
+{"ts":"2026-12-31T02:08:44.313Z","etapa":"ETAPA_1","mensaje":"JSON leído: C:\\AGENTES_IA\\workspace\\proyectos\\CFDI-BOT\\cfdi-chatbot\\data\\office-depot-test.json"}
+{"ts":"2026-12-31T02:08:44.314Z","etapa":"ETAPA_2","mensaje":"ticket cargado: folio oculto; fecha=2026-12-19 17:34; artículos=2; subtotal=80.17; IVA=12.83; total=93.00"}
+{"ts":"2026-12-31T02:08:44.315Z","etapa":"ETAPA_2","mensaje":"receptor cargado: RFC/régimen/CP/uso/correo (valores ocultos en logs)"}
+{"ts":"2026-12-31T02:08:44.316Z","etapa":"INICIO","mensaje":"portal=facturacion.officedepot.com.mx; navegador=visible"}
+{"ts":"2026-12-31T02:08:44.316Z","etapa":"ETAPA_3","mensaje":"abriendo la URL QR"}
+{"ts":"2026-12-31T02:08:44.596Z","etapa":"ETAPA_3_OK","mensaje":"página cargada; título=\"Portal de Facturación\""}
+{"ts":"2026-12-31T02:08:45.235Z","etapa":"AVISO_CONSOLA","mensaje":"failed to load lytics due to suspended account"}
+{"ts":"2026-12-31T02:08:45.236Z","etapa":"ERROR_JS","mensaje":"Error: Load error! at HTMLScriptElement.<anonymous> (<anonymous>:2:171)"}
+{"ts":"2026-12-31T02:08:45.239Z","etapa":"CAPTURA_OK","mensaje":"01-portal"}
+{"ts":"2026-12-31T02:08:45.240Z","etapa":"ETAPA_3","mensaje":"esperando el formulario fiscal después de cargar el ticket"}
+{"ts":"2026-12-31T02:08:45.272Z","etapa":"ETAPA_3","mensaje":"esperando el formulario fiscal (0 s); si hay pantalla de ITU/CAPTCHA, resuélvela en el navegador"}
+{"ts":"2026-12-31T02:08:45.959Z","etapa":"AVISO_CONSOLA","mensaje":"A preload for 'https://facturacion.officedepot.com.mx/main-CEM6SIKL.js' is found, but is not used because the request credentials mode does not match. Consider taking a look at crossorigin attribute."}
+{"ts":"2026-12-31T02:08:46.658Z","etapa":"FACTURACION","mensaje":"→ GET https://facturacion.officedepot.com.mx/assets/config/officeProdActual.json"}
+{"ts":"2026-12-31T02:08:46.662Z","etapa":"FACTURACION","mensaje":"→ POST https://facturacion.officedepot.com.mx/cdn-cgi/rum cuerpo={\"startTime\":[número oculto],\"pageloadId\":\"[token oculto]\",\"eventType\":1,\"nt\":\"navigate\",\"location\":\"https://facturacion.officedepot.com.mx/\",\"versions\":{\"fl\":\"2024.11.0\",\"js\":\"2026.10.1\",\"timings\":2},\"bi\":{\"be\":\"Blink\","}
+{"ts":"2026-12-31T02:08:46.718Z","etapa":"FACTURACION","mensaje":"respondió GET https://facturacion.officedepot.com.mx/assets/config/officeProdActual.json → HTTP 200"}
+{"ts":"2026-12-31T02:08:46.750Z","etapa":"FACTURACION","mensaje":"respondió POST https://facturacion.officedepot.com.mx/cdn-cgi/rum → HTTP 204"}
+{"ts":"2026-12-31T02:08:47.065Z","etapa":"FACTURACION","mensaje":"→ POST https://facturacion.officedepot.com.mx/gmetrics/ag/g/c"}
+{"ts":"2026-12-31T02:08:47.152Z","etapa":"FACTURACION","mensaje":"respondió POST https://facturacion.officedepot.com.mx/gmetrics/ag/g/c → HTTP 204"}
+{"ts":"2026-12-31T02:08:50.367Z","etapa":"ERROR_CONSOLA","mensaje":"Access to fetch at 'https://t.epyc.app/v1/e' from origin 'https://facturacion.officedepot.com.mx/' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."}
+{"ts":"2026-12-31T02:08:50.369Z","etapa":"ERROR_CONSOLA","mensaje":"Failed to load resource: net::ERR_FAILED"}
+{"ts":"2026-12-31T02:08:56.003Z","etapa":"AVISO_CONSOLA","mensaje":"The resource https://facturacion.officedepot.com.mx/main-CEM6SIKL.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."}
+{"ts":"2026-12-31T02:09:00.923Z","etapa":"AVISO_CONSOLA","mensaje":"The resource https://facturacion.officedepot.com.mx/main-CEM6SIKL.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."}
+{"ts":"2026-12-31T02:09:04.346Z","etapa":"VALIDACION_TICKET","mensaje":"→ POST https://facturacion.officedepot.com.mx/facturacion-emision/invorch/invoicingOrch/validateItu cuerpo={\"amount\":93,\"auxBillingId\":0,\"billingId\":0,\"company\":\"OD\",\"itu\":\"[token oculto]\",\"listItus\":[],\"series\":[],\"totalItus\":0,\"typeOrder\":\"1\",\"xstore\":\"\",\"captchaToken\":null}"}
+{"ts":"2026-12-31T02:09:04.539Z","etapa":"VALIDACION_TICKET","mensaje":"respondió POST https://facturacion.officedepot.com.mx/facturacion-emision/invorch/invoicingOrch/validateItu → HTTP 200"}
+{"ts":"2026-12-31T02:09:04.703Z","etapa":"ETAPA_3_OK","mensaje":"formulario detectado: campo RFC visible"}
+{"ts":"2026-12-31T02:09:04.858Z","etapa":"CAPTURA_OK","mensaje":"02-formulario"}
+{"ts":"2026-12-31T02:09:04.925Z","etapa":"CAMPO_OK","mensaje":"RFC: capturado desde el JSON"}
+{"ts":"2026-12-31T02:09:06.741Z","etapa":"DATO_PENDIENTE","mensaje":"Razón social: no se proporcionó; el portal podría autocompletarla al validar el RFC"}
+{"ts":"2026-12-31T02:09:06.786Z","etapa":"CAMPO_OK","mensaje":"Código postal: capturado desde el JSON"}
+{"ts":"2026-12-31T02:09:09.104Z","etapa":"AVISO_CONSOLA","mensaje":"The resource https://facturacion.officedepot.com.mx/main-CEM6SIKL.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."}
+{"ts":"2026-12-31T02:09:11.872Z","etapa":"OPCION_NO_ENCONTRADA","mensaje":"Régimen fiscal: no aparece la opción 605"}
+{"ts":"2026-12-31T02:09:13.426Z","etapa":"AVISO_CONSOLA","mensaje":"The resource https://facturacion.officedepot.com.mx/main-CEM6SIKL.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."}
+{"ts":"2026-12-31T02:09:16.924Z","etapa":"OPCION_NO_ENCONTRADA","mensaje":"Uso CFDI: no aparece la opción G03"}
+{"ts":"2026-12-31T02:09:16.976Z","etapa":"CAMPO_OK","mensaje":"Correo: capturado desde el JSON"}
+{"ts":"2026-12-31T02:09:17.026Z","etapa":"ERROR_CONSOLA","mensaje":"Access to fetch at 'https://t.epyc.app/v1/e' from origin 'https://facturacion.officedepot.com.mx/' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."}
+{"ts":"2026-12-31T02:09:17.026Z","etapa":"ERROR_CONSOLA","mensaje":"Failed to load resource: net::ERR_FAILED"}
+{"ts":"2026-12-31T02:09:17.069Z","etapa":"CAPTURA_OK","mensaje":"03-datos-capturados"}
+{"ts":"2026-12-31T02:09:17.069Z","etapa":"ETAPA_5","mensaje":"formulario preparado hasta los campos localizados; revisa CAPTCHA, validaciones y datos en el navegador"}
+{"ts":"2026-12-31T02:09:20.612Z","etapa":"AVISO_CONSOLA","mensaje":"The resource https://facturacion.officedepot.com.mx/main-CEM6SIKL.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."}
+{"ts":"2026-12-31T02:09:28.779Z","etapa":"AVISO_CONSOLA","mensaje":"The resource https://facturacion.officedepot.com.mx/main-CEM6SIKL.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."}
+{"ts":"2026-12-31T02:10:04.039Z","etapa":"AVISO_CONSOLA","mensaje":"The resource https://facturacion.officedepot.com.mx/main-CEM6SIKL.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."}
+{"ts":"2026-12-31T02:10:07.215Z","etapa":"CAPTURA_OK","mensaje":"04-final"}

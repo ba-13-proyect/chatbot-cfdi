@@ -1,0 +1,12 @@
+{"ts":"2027-01-01T18:45:10.831Z","etapa":"BITACORA","mensaje":"paso=emitir"}
+{"ts":"2027-01-01T18:45:11.329Z","etapa":"INICIO","mensaje":"portal=http://127.0.0.1:54697"}
+{"ts":"2027-01-01T18:45:11.874Z","etapa":"CAPTURA_OK","mensaje":"01-inicio"}
+{"ts":"2027-01-01T18:45:11.982Z","etapa":"CAPTURA_OK","mensaje":"02-tienda"}
+{"ts":"2027-01-01T18:45:12.249Z","etapa":"CAPTURA_OK","mensaje":"03-codigo"}
+{"ts":"2027-01-01T18:45:12.436Z","etapa":"CAPTURA_OK","mensaje":"04-veredicto"}
+{"ts":"2027-01-01T18:45:12.440Z","etapa":"VALIDACION","mensaje":"ticket válido — formulario fiscal desplegado"}
+{"ts":"2027-01-01T18:45:13.709Z","etapa":"FORMULARIO","mensaje":"datos fiscales capturados (valores omitidos de la bitácora)"}
+{"ts":"2027-01-01T18:45:13.756Z","etapa":"CAPTURA_OK","mensaje":"04-formulario-lleno"}
+{"ts":"2027-01-01T18:45:13.914Z","etapa":"CAPTURA_OK","mensaje":"05-edicion"}
+{"ts":"2027-01-01T18:45:14.166Z","etapa":"CAPTURA_OK","mensaje":"06-final"}
+{"ts":"2027-01-01T18:45:14.166Z","etapa":"EMITIDO","mensaje":"uuid=1c020379-f983-4604-9c04-54741651e954"}
